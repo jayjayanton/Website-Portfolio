@@ -6,6 +6,7 @@ A professional portfolio of environmental research, predictive modeling, data en
 
 ## Selected work
 
+- **El Oro Crop Monitoring:** Landsat 5/7/8/9 canopy-scouting case study for Hacienda Pozo de Piedra, Ecuador. Two distinct analyses use 85 complete-date source TIFFs and 55 monthly composites. [Read the public methodology](docs/el-oro-crop-monitoring-methodology.md) and [exact 152-file inventory](assets/data/el-oro-input-tif-inventory.csv); the publicly presented original maps are evidence of possible inspection areas, **not verified crop disease**.
 - **PredioAI:** creator and sole developer of a web application connecting architectural plans, Quito property information, REST APIs and interactive spatial analysis. The case study links to the [public application](https://jayjayanton.github.io/Predio-AI/).
 - **U.S. land-use basemaps:** first-author research published in *Scientific Data* in 2025, harmonizing 30-meter land-use information for multiple Earth system modeling frameworks.
 - **Orphaned-well screening:** geospatial feature engineering, basin-specific XGBoost models, threshold selection and interpretation, with historical validation results kept in their original context.
@@ -91,7 +92,7 @@ The [PDF workflow](.github/workflows/build-cv.yml) generates and commits the fou
 
 ## English and Spanish throughout the portfolio
 
-The homepage, project catalogue, all fifteen case studies, research, about, contact and CV chooser are available in both languages. Existing English URLs remain unchanged; their Spanish counterparts live under `es/`. The fourteen language-specific CV pages live under `cv/`; all established URLs remain valid. The build generates 56 public HTML pages in total.
+The homepage, project catalogue, all sixteen case studies, research, about, contact and CV chooser are available in both languages. Existing English URLs remain unchanged; their Spanish counterparts live under `es/`. The fourteen language-specific CV pages live under `cv/`; all established URLs remain valid. The build generates 58 public HTML pages in total.
 
 The header language control opens the corresponding page or project and preserves the current search/filter query and section anchor when JavaScript is available. Normal navigation, related projects and CV links stay in the selected language. Each language has complete static content, navigation, metadata and reciprocal `hreflang` links; reading and switching pages also work without JavaScript. No external translation service is required.
 
