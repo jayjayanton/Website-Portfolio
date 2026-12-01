@@ -289,6 +289,15 @@ class BilingualPublishedSiteTests(unittest.TestCase):
             self.assertFalse(section.select("pre"), f"{path}: equations should not look like terminal code")
             equations = section.select("math")
             self.assertEqual(len(equations), 5, f"{path}: expected five typeset equations")
+            study_text = page.one("main").text()
+            if language == "en":
+                self.assertIn("not a trained machine learning model", study_text)
+                self.assertIn("Connected-component labeling", study_text)
+                self.assertIn("quantile thresholding", study_text)
+            else:
+                self.assertIn("no un modelo de aprendizaje automático entrenado", study_text)
+                self.assertIn("Etiquetado de componentes conectados", study_text)
+                self.assertIn("umbrales por cuantiles", study_text)
             self.assertTrue(equations[0].select("mfrac"), f"{path}: NDVI requires a real fraction")
             self.assertTrue(all(eq.select("msub") for eq in equations[:4]), f"{path}: missing subscripts")
             self.assertEqual(len(section.select("div", **{"class": "method-formula-card"})), 5)
