@@ -1,0 +1,171 @@
+{
+  "slug": "el-oro-crop-monitoring",
+  "title": "Monitoreo de cultivos con Landsat en El Oro",
+  "summary": "Estudio de monitoreo Landsat trazable de Hacienda Pozo de Piedra, Ecuador: se utilizaron 85 archivos TIFF de fechas despejadas y un modelo separado de 55 composiciones mensuales para estudiar anomalías locales de NDVI, con controles de calidad, métodos reproducibles y límites explícitos para la interpretación agronómica.",
+  "categories": [
+    "geospatial",
+    "data-science",
+    "engineering"
+  ],
+  "status": "Análisis exploratorio completado",
+  "status_key": "delivered",
+  "role": "Científico de datos geoespaciales y desarrollador independiente",
+  "context": "Caso de investigación independiente para una hacienda bananera cartografiada históricamente cerca de Machala, El Oro, Ecuador.",
+  "period": "Imágenes 2000–2026; análisis exploratorio de 2026",
+  "image": {
+    "src": "/images/pozo-de-piedra-clear-sky-november-2026.png",
+    "alt": "Análisis original Landsat de tres paneles con NDVI observado de 2026, residuo localizado y zona candidata de inspección en Hacienda Pozo de Piedra.",
+    "caption": "Resultado original del 24 de noviembre de 2026. El color naranja señala una zona candidata de inspección de una fecha, no daños confirmados en el cultivo.",
+    "kind": "research"
+  },
+  "technologies": [
+    "Python",
+    "GDAL",
+    "NumPy",
+    "SciPy",
+    "Landsat 5/7/8/9",
+    "Collection 2 Level-2",
+    "NDVI",
+    "GeoTIFF",
+    "GeoJSON",
+    "Raster QA"
+  ],
+  "problem": "Los mapas satelitales pueden resaltar parches inusuales en terrenos agrícolas, pero un cambio aparente puede deberse a nubes, intervalos sin imágenes, errores de registro o diferencias naturales entre sectores de la finca. El reto consistió en rastrear imágenes reales mediante un proceso auditable y priorizar inspecciones sin denominar diagnóstico de salud vegetal a una anomalía de NDVI no verificada.",
+  "contribution": "Desarrollé y documenté dos procesos experimentales para detectar anomalías de NDVI con Landsat, organicé los rásteres recortados y los registros de calidad, construí comparaciones históricas por píxel, evalué imágenes reservadas para prueba y generé mapas georreferenciados y polígonos de inspección. También vinculé cada TIFF de entrada del modelo con su fuente o período de composición e hice explícitos los supuestos y límites del procesamiento.",
+  "approach": [
+    {
+      "title": "Definir y rastrear el área de estudio y los insumos Landsat reales",
+      "body": "Utilizar el polígono catastral histórico de Hacienda Pozo de Piedra (aproximadamente 69.78 ha), una cuadrícula ráster uniforme de 30 m y un inventario verificado de 85 archivos TIFF de fechas despejadas con cobertura total de la finca. Vincular identificadores de producto USGS Collection 2 Level-2, nombres de archivos, fechas de adquisición y registros de escenas descartadas con cada observación."
+    },
+    {
+      "title": "Filtrar imágenes utilizables y calcular NDVI a partir de reflectancia",
+      "body": "Aplicar los controles QA de Landsat y las revisiones de brillo neutro, conservar los números digitales originales de rojo e infrarrojo cercano, escalar correctamente la reflectancia superficial y calcular NDVI para las 778 celdas de la finca en cada fecha aceptada. Mantener los vacíos temporales sin interpolar ni combinar adquisiciones de manera implícita."
+    },
+    {
+      "title": "Evaluar desviaciones locales frente a una referencia histórica por píxel",
+      "body": "Comparar cada píxel con su verdor relativo histórico, después de restar la mediana de la finca para esa fecha. Calibrar un umbral de residuos bajos con 24 fechas de 2017–2023; evaluar 31 fechas posteriores de 2024–2026; agrupar celdas bajas contiguas por lados y revisar evidencia repetida solo cuando exista otra imagen completa dentro de 32 días."
+    },
+    {
+      "title": "Comparar un método separado con composiciones mensuales",
+      "body": "Analizar por separado 55 composiciones mensuales de NDVI con cobertura total mediante una referencia histórica por píxel ponderada por calendario, evaluarla en 21 meses reservados para prueba y cartografiar candidatos con al menos 2 fechas válidas por píxel. Conservar las diferencias entre este experimento y el análisis de 85 fechas con cobertura total, en lugar de interpretar los mapas como confirmaciones."
+    },
+    {
+      "title": "Publicar resultados interpretables y procedencia a nivel de archivo",
+      "body": "Entregar mapas originales de NDVI y residuos, polígonos candidatos, tablas de cobertura temporal y un inventario de 152 TIFF que incluye entradas reales e imágenes anuales de contexto. Documentar la cadena desde el archivo fuente hasta el resultado e indicar dónde los rásteres archivados, la disponibilidad de escenas y la falta de observaciones de campo limitan la reproducibilidad y la interpretación."
+    }
+  ],
+  "outcome": "El análisis de fecha completa del 24 de noviembre de 2026 identificó una zona candidata de 27 celdas que cubre aproximadamente 2.43 ha. La observación aceptada anterior ocurrió 41 días antes, fuera de la ventana de persistencia de 32 días, por lo que no se pudo evaluar una señal repetida. Otro experimento con 55 composiciones detectó 4 áreas que suman 5.85 ha, pero sus huellas no coincidieron. El resultado es un proceso transparente para priorizar inspecciones de campo, no un modelo de enfermedades del cultivo validado de manera independiente.",
+  "learning": "En la teledetección operativa, la procedencia y la cobertura de adquisiciones importan tanto como la puntuación de anomalía. Una serie de imágenes físicamente significativa pero incompleta debe indicar con claridad que la comparación no está disponible, en vez de producir una certeza artificial. Comparar referencias sencillas antes de añadir complejidad también mejora la solidez de las afirmaciones científicas.",
+  "limitations": [
+    "El límite catastral histórico de 2016 se aplicó a imágenes de 2000–2026; no se levantaron los límites sembrados actuales ni el uso del suelo histórico.",
+    "La observación Landsat 9 más reciente fue Tier 2; las nubes o bruma, el registro espacial y los efectos de borde a 30 m pueden modificar los límites aparentes de parches pequeños.",
+    "El archivo tiene vacíos temporales. Las 55 composiciones mensuales son productos derivados; no se conservaron en el repositorio todos los paquetes de escenas originales de la extracción anterior.",
+    "Los residuos de NDVI no constituyen diagnósticos ni pronósticos de rendimiento. No se dispuso de etiquetas independientes de salud del cultivo verificadas por agrónomos para evaluar la precisión en campo."
+  ],
+  "evidence": [
+    {
+      "title": "Dos mapas originales de análisis separados",
+      "body": "Ambas figuras se generaron a partir de los resultados guardados del análisis. La primera muestra la anomalía de la fecha más reciente; la segunda presenta zonas del modelo anterior de composiciones mensuales. Sus polígonos candidatos no son intercambiables ni confirman independientemente el mismo parche.",
+      "images": [
+        {
+          "src": "/images/pozo-de-piedra-clear-sky-november-2026.png",
+          "alt": "Figura original de NDVI Landsat, residuo y zona candidata de una fecha del 24 de noviembre de 2026.",
+          "caption": "Observación completa más reciente de la finca, 24 de noviembre de 2026: una zona naranja candidata de inspección de una fecha; evidencia repetida no disponible.",
+          "kind": "research"
+        },
+        {
+          "src": "/images/pozo-de-piedra-monthly-inspection-2026.png",
+          "alt": "Composición mensual original de NDVI de noviembre de 2026 y cuatro zonas candidatas de inspección de campo.",
+          "caption": "Método separado de composiciones mensuales: 4 áreas priorizadas que suman 5.85 ha, distintas de la candidata reciente de fecha despejada.",
+          "kind": "research"
+        }
+      ]
+    },
+    {
+      "title": "Desde el TIFF fuente exacto hasta el resultado",
+      "body": "Estos identificadores distinguen los rásteres originales de escenas, las composiciones mensuales derivadas y los resultados evaluados. El inventario completo de 152 archivos se puede obtener desde la metodología vinculada.",
+      "images": [],
+      "table": {
+        "headers": [
+          "Etapa",
+          "Archivo o cantidad rastreable",
+          "Paso de procesamiento"
+        ],
+        "rows": [
+          [
+            "TIFF fuente Landsat más reciente",
+            "LC09_L2SP_010062_20261124_02_T2.tif",
+            "Landsat 9, Tier 2; bandas roja e infrarroja cercana escaladas a reflectancia para calcular el NDVI de la finca."
+          ],
+          [
+            "Referencia temporal de toda la finca",
+            "85 archivos TIFF de adquisición, 2000–2026",
+            "Serie auditada de NDVI de fechas completas; desviaciones por píxel calibradas y evaluadas por separado."
+          ],
+          [
+            "Modelo mensual anterior",
+            "55 archivos data/monthly/*.tif",
+            "Lee la banda 7 (mediana de NDVI) y la banda 9 (cantidad de fechas válidas de observación)."
+          ],
+          [
+            "Resultados, no insumos fuente",
+            "Resultados GeoTIFF de 4 bandas para fecha despejada y 5 bandas para composiciones mensuales",
+            "NDVI observado, referencia, residuo y clase de candidato o inspección; dos reglas distintas."
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Qué miden realmente las métricas retrospectivas",
+      "body": "La evaluación compara referencias espaciales de NDVI derivadas de imágenes, no predicciones frente a mediciones de salud, rendimiento o enfermedades del cultivo.",
+      "images": [],
+      "table": {
+        "headers": [
+          "Experimento",
+          "Resultado basado en imágenes",
+          "Límite de interpretación"
+        ],
+        "rows": [
+          [
+            "Prueba de fechas despejadas (31 fechas)",
+            "MAE 0.02518 con referencia por píxel frente a 0.03878 con referencia de mediana de finca",
+            "Sin etiquetas independientes verificadas de salud del cultivo"
+          ],
+          [
+            "Prueba de composiciones mensuales (21 meses)",
+            "MAE 0.0516 estacional; 0.0514 referencia por píxel sin ponderación",
+            "El método estacional no superó la comparación más sencilla por píxel"
+          ],
+          [
+            "Comprobación de repetición más reciente",
+            "El intervalo de 41 días entre adquisiciones excedió la ventana de 32 días",
+            "No hubo evidencia de repetición evaluable; no es un resultado negativo"
+          ]
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "label": "Leer la metodología pública",
+      "url": "https://github.com/jayjayanton/Website-Portfolio/blob/main/docs/el-oro-crop-monitoring-methodology.md",
+      "kind": "research"
+    },
+    {
+      "label": "Consultar el inventario completo de TIFF",
+      "url": "https://github.com/jayjayanton/Website-Portfolio/blob/main/assets/data/el-oro-input-tif-inventory.csv",
+      "kind": "data"
+    },
+    {
+      "label": "Documentación USGS Landsat Collection 2",
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance",
+      "kind": "research"
+    }
+  ],
+  "related": [
+    "quito-urban-expansion",
+    "nasa-water-resources",
+    "land-use-dynamics"
+  ],
+  "topics": []
+}
