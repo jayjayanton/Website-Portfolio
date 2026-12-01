@@ -1,7 +1,7 @@
 {
-  "slug": "yuyay-analytics",
-  "title": "Yuyay Analytics",
-  "summary": "Diseñé y desarrollé un sitio web adaptable para una consultora de evaluación ambiental y análisis de datos. El trabajo convierte experiencia multidisciplinaria en servicios claros, proyectos filtrables e investigaciones vinculadas a evidencia, mediante un sistema visual consistente, contenido bilingüe y una implementación ligera en HTML, CSS y JavaScript.",
+  "slug": "meridian-insights",
+  "title": "Meridian Insights",
+  "summary": "Diseñé y desarrollé el sitio bilingüe de Meridian Insights. Reúne la evaluación internacional de programas, la analítica y el desarrollo digital. Cada servicio enlaza a ejemplos de la trayectoria del equipo, incluidas las aplicaciones PredioAI y ObraMétrica.",
   "categories": [
     "web"
   ],
@@ -11,9 +11,9 @@
   "context": "Sitio de consultoría que reúne la experiencia internacional de Clemencia Vela en evaluación ambiental y el trabajo de Jay Oliver en ciencia de datos, investigación geoespacial y software.",
   "period": "2026",
   "image": {
-    "src": "https://raw.githubusercontent.com/jayjayanton/Yuyay-Analytics-/main/images/yuyay_cotopaxi_clean_hero.jpg",
-    "alt": "Paisaje andino del Cotopaxi utilizado en la página de inicio de Yuyay Analytics",
-    "caption": "Fotografía principal de la página de inicio. El sitio utiliza paisajes regionales en sus páginas interiores.",
+    "src": "images/meridian-insights.png",
+    "alt": "Logotipo de Meridian Insights con un meridiano en cobre",
+    "caption": "Identidad visual de la consultora de evaluación, analítica y desarrollo digital.",
     "kind": "site-asset"
   },
   "technologies": [
@@ -47,25 +47,25 @@
     },
     {
       "title": "Publicar un sitio web público ligero",
-      "body": "Gestionar las versiones de los archivos estáticos con Git y publicar mediante GitHub Pages. El formulario de consulta prepara un correo en la aplicación del visitante, sin sugerir que existe un servicio backend de envío de mensajes."
+      "body": "El sitio estático se publica con GitHub Pages. Los enlaces de contacto abren una consulta por correo dirigida a la persona correspondiente."
     }
   ],
   "outcome": "El sitio de consultoría pone a disposición del público los servicios del equipo, su trayectoria de proyectos, investigaciones y ejemplos de software. Los visitantes pueden explorar proyectos, filtrarlos por tema o ubicación, consultar evidencia, descargar CV e iniciar una consulta desde su aplicación de correo.",
   "learning": "La arquitectura del contenido plantea un problema de diseño técnico y editorial. La atribución clara, los filtros previsibles y los enlaces consistentes facilitan la navegación y la confianza en un portafolio amplio de consultoría.",
   "limitations": [
-    "El formulario de contacto prepara un mensaje en la aplicación de correo del visitante; no es un servicio backend de envío ni un sistema de gestión de clientes.",
-    "El contenido bilingüe está implementado en la página de inicio y en la muestra de aplicaciones analíticas; este caso de estudio no afirma que todas las páginas interiores estén traducidas.",
+    "Las consultas se envían mediante la aplicación de correo del visitante.",
+    "Los sitios y documentos externos pueden estar disponibles en un solo idioma.",
     "El proyecto demuestra diseño web y desarrollo frontend. Su categoría en el portafolio es Desarrollo web, aunque la consultora presente servicios analíticos."
   ],
   "evidence": [
     {
-      "title": "Identidad geográfica con un sistema visual compartido",
-      "body": "La fotografía principal del Cotopaxi sitúa la página de inicio en un contexto andino. Los paisajes regionales mantienen el mismo enfoque visual en las páginas interiores del sitio.",
+      "title": "La identidad de Meridian Insights",
+      "body": "El logotipo destaca un meridiano sobre el globo. La versión clara se utiliza en el pie de página y en la vista previa para redes.",
       "images": [
         {
-          "src": "https://raw.githubusercontent.com/jayjayanton/Yuyay-Analytics-/main/images/yuyay_cotopaxi_clean_hero.jpg",
-          "alt": "Paisaje andino del Cotopaxi utilizado en la página de inicio de Yuyay Analytics",
-          "caption": "Fotografía principal de la página de inicio. El sitio utiliza paisajes regionales en sus páginas interiores.",
+          "src": "images/meridian-insights.png",
+          "alt": "Logotipo de Meridian Insights con un meridiano en cobre",
+          "caption": "Identidad visual de la consultora de evaluación, analítica y desarrollo digital.",
           "kind": "site-asset"
         }
       ]
@@ -82,7 +82,7 @@
         "rows": [
           [
             "Encontrar experiencia relevante",
-            "Filtros por país y temática, búsqueda de proyectos y tarjetas interactivas"
+            "Filtros por especialidad y profesional, con búsqueda por palabra clave"
           ],
           [
             "Comprender la responsabilidad de cada persona",
@@ -94,11 +94,11 @@
           ],
           [
             "Explorar herramientas aplicadas",
-            "Muestra bilingüe de PredioAI y Expense Analyzer"
+            "Proyectos de desarrollo digital con enlaces a PredioAI y ObraMétrica"
           ],
           [
             "Iniciar una conversación",
-            "Formulario de contacto que prepara una consulta por correo"
+            "Enlaces de correo para contactar a cada especialista"
           ]
         ]
       }
@@ -106,7 +106,7 @@
   ],
   "links": [
     {
-      "label": "Explorar Yuyay Analytics",
+      "label": "Explorar Meridian Insights",
       "url": "https://jayjayanton.github.io/Yuyay-Analytics-/",
       "kind": "live"
     },

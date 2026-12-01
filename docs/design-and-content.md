@@ -72,7 +72,7 @@ The following project boundaries are deliberate:
 
 - **PredioAI:** preserve “creator and sole developer” attribution. Its public links lead to the application or the portfolio case study. Use the local screenshot and do not embed or link implementation-source locations. The current document workflow processes native PDF/CAD geometry; image-based computer vision is a planned extension.
 - **Quito urban expansion:** distinguish the satellite-data pipeline from planned computer vision segmentation. Keep the project’s development status visible.
-- **Yuyay Analytics:** the portfolio case study concerns building the consulting website and remains in the `web` category. The business services advertised on that website do not establish that its implementation is a data-science project.
+- **Meridian Insights:** the portfolio case study concerns building the consulting website and remains in the `web` category. The business services advertised on that website do not establish that its implementation is a data-science project.
 - **Collaborative research:** identify Jay’s contribution separately from the team’s results. Coauthorship does not imply sole ownership of every analysis, figure or application.
 
 ## Evidence and metric provenance

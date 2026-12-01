@@ -149,7 +149,8 @@ class BilingualPublishedSiteTests(unittest.TestCase):
         self.assertEqual(len(self.records["en"]), 16)
         self.assertEqual(set(self.records["es"]), set(self.records["en"]))
         self.assertEqual(len(self.expected_pages), 58)
-        self.assertEqual({path.relative_to(ROOT).as_posix() for path in public_pages(ROOT)}, self.expected_pages)
+        redirects = {"projects/yuyay-analytics.html", "es/projects/yuyay-analytics.html"}
+        self.assertEqual({path.relative_to(ROOT).as_posix() for path in public_pages(ROOT)}, self.expected_pages | redirects)
         sitemap = ET.parse(ROOT / "sitemap.xml")
         urls = [item.text for item in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
         self.assertEqual(len(urls), 58)
@@ -328,7 +329,7 @@ class BilingualPublishedSiteTests(unittest.TestCase):
 
     def test_spanish_visible_sections_do_not_reuse_english_ui_or_paragraphs(self):
         official_titles = [item["title"] for item in self.site["publications"]]
-        allowed_shared = {"Jay Oliver", "Jay Antonio Oliver", "PredioAI", "Yuyay Analytics", "Ra’az Borg", "LinkedIn", "GitHub", "NASA DEVELOP", "English", "Español", *official_titles}
+        allowed_shared = {"Jay Oliver", "Jay Antonio Oliver", "PredioAI", "Meridian Insights", "Ra’az Borg", "LinkedIn", "GitHub", "NASA DEVELOP", "English", "Español", *official_titles}
         for path, spanish in self.pages.items():
             if page_language(path) != "es":
                 continue

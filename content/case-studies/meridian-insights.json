@@ -1,7 +1,7 @@
 {
-  "slug": "yuyay-analytics",
-  "title": "Yuyay Analytics",
-  "summary": "I designed and developed a responsive website for an environmental evaluation and analytics consultancy. The work translates multidisciplinary experience into clear services, filterable projects and evidence-linked research, using a consistent visual system, bilingual content and lightweight HTML, CSS and JavaScript.",
+  "slug": "meridian-insights",
+  "title": "Meridian Insights",
+  "summary": "I designed and developed the bilingual website for Meridian Insights. It connects international program evaluation, analytics, and digital development to examples of the team’s work, including the PredioAI and ObraMétrica applications.",
   "categories": [
     "web"
   ],
@@ -11,9 +11,9 @@
   "context": "A consulting website bringing together Clemencia Vela’s international environmental evaluation experience and Jay Oliver’s data science, geospatial research and software work.",
   "period": "2026",
   "image": {
-    "src": "https://raw.githubusercontent.com/jayjayanton/Yuyay-Analytics-/main/images/yuyay_cotopaxi_clean_hero.jpg",
-    "alt": "Andean Cotopaxi landscape used for the Yuyay Analytics homepage",
-    "caption": "Homepage hero photograph. The website uses regional landscape imagery on its interior pages.",
+    "src": "images/meridian-insights.png",
+    "alt": "Meridian Insights wordmark and globe with a copper meridian",
+    "caption": "The identity used across the evaluation, analytics and digital development consultancy.",
     "kind": "site-asset"
   },
   "technologies": [
@@ -47,25 +47,25 @@
     },
     {
       "title": "Deliver a lightweight public website",
-      "body": "Version the static files with Git and publish through GitHub Pages. The inquiry form prepares an email in the visitor’s own email application, avoiding an implied backend email-delivery service."
+      "body": "The static site is published with GitHub Pages. Contact links open an email inquiry addressed to the relevant specialist."
     }
   ],
   "outcome": "A live consulting website makes the team’s services, project history, research and software examples publicly accessible. Visitors can browse projects, filter by topic or location, follow evidence links, download CVs and begin an inquiry through their email application.",
   "learning": "Content architecture is a technical design problem as well as an editorial one. Clear attribution, predictable filters and consistent links make a broad consulting portfolio easier to navigate and easier to trust.",
   "limitations": [
-    "The contact form prepares an email in the visitor’s email application; it is not a backend delivery or customer-management system.",
-    "Bilingual content is implemented in the homepage and applied-analytics showcase; this case study does not claim complete translation of every interior page.",
+    "Visitors send inquiries using their own email application.",
+    "Linked external websites and source documents may be available in only one language.",
     "The project demonstrates website design and frontend development. Its portfolio category is Web Development, even though the consultancy presents analytical services."
   ],
   "evidence": [
     {
-      "title": "Geographic storytelling within a shared visual system",
-      "body": "The Cotopaxi hero anchors the homepage’s Andean setting. Regional landscape assets carry the same visual approach into the site’s interior pages.",
+      "title": "The Meridian Insights identity",
+      "body": "The mark highlights a single line of longitude on a globe. A light version appears in the footer and the social sharing preview.",
       "images": [
         {
-          "src": "https://raw.githubusercontent.com/jayjayanton/Yuyay-Analytics-/main/images/yuyay_cotopaxi_clean_hero.jpg",
-          "alt": "Andean Cotopaxi landscape used for the Yuyay Analytics homepage",
-          "caption": "Homepage hero photograph. The website uses regional landscape imagery on its interior pages.",
+          "src": "images/meridian-insights.png",
+          "alt": "Meridian Insights wordmark and globe with a copper meridian",
+          "caption": "The identity used across the evaluation, analytics and digital development consultancy.",
           "kind": "site-asset"
         }
       ]
@@ -82,7 +82,7 @@
         "rows": [
           [
             "Find relevant experience",
-            "Country and theme filters, project search and interactive cards"
+            "Capability and contributor filters with keyword search"
           ],
           [
             "Understand responsibility",
@@ -94,11 +94,11 @@
           ],
           [
             "Explore applied tools",
-            "Bilingual PredioAI and Expense Analyzer showcase"
+            "Digital development projects with direct links to PredioAI and ObraMétrica"
           ],
           [
             "Start a conversation",
-            "Contact form that prepares an email inquiry"
+            "Email links for each specialist"
           ]
         ]
       }
@@ -106,7 +106,7 @@
   ],
   "links": [
     {
-      "label": "Explore Yuyay Analytics",
+      "label": "Explore Meridian Insights",
       "url": "https://jayjayanton.github.io/Yuyay-Analytics-/",
       "kind": "live"
     },

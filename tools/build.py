@@ -202,14 +202,14 @@ class Site:
             ("geospatial", "Geospatial & Earth observation", "Make spatial data comparable, combine satellite observations and connect analysis to geographic context.", "Land-use basemaps · NASA studies · PredioAI"),
             ("data-science", "Data science & modeling", "Build and interpret models around the question, the available evidence and the limits of the data.", "Orphaned wells · Coal ash · Environmental flows"),
             ("engineering", "Data engineering", "Turn fragmented files and services into repeatable processing and usable analytical datasets.", "Texas well records · EPA emissions · Carbon atlas"),
-            ("web", "Applications & APIs", "Bring data and methods into working interfaces, from a public website to interactive geospatial software.", "PredioAI · Yuyay Analytics · Web development"),
+            ("web", "Applications & APIs", "Bring data and methods into working interfaces, from a public website to interactive geospatial software.", "PredioAI · Meridian Insights · Web development"),
         ]
         if self.language == "es":
             capability_data = [
                 ("geospatial", "Análisis geoespacial y observación de la Tierra", "Hacer comparables los datos espaciales, combinar observaciones satelitales y conectar el análisis con su contexto geográfico.", "Mapas base de uso del suelo · Estudios de NASA · PredioAI"),
                 ("data-science", "Ciencia de datos y modelación", "Construir e interpretar modelos según la pregunta, la evidencia disponible y los límites de los datos.", "Pozos huérfanos · Cenizas de carbón · Caudales ecológicos"),
                 ("engineering", "Ingeniería de datos", "Convertir archivos y servicios dispersos en procesos reproducibles y conjuntos de datos listos para el análisis.", "Registros de pozos de Texas · Emisiones de la EPA · Atlas de almacenamiento de carbono"),
-                ("web", "Aplicaciones y APIs", "Llevar los datos y métodos a interfaces funcionales, desde sitios públicos hasta aplicaciones geoespaciales interactivas.", "PredioAI · Yuyay Analytics · Desarrollo web"),
+                ("web", "Aplicaciones y APIs", "Llevar los datos y métodos a interfaces funcionales, desde sitios públicos hasta aplicaciones geoespaciales interactivas.", "PredioAI · Meridian Insights · Desarrollo web"),
             ]
         capabilities = "".join(
             f'<a class="capability-card" href="projects.html?category={key}"><span class="capability-number" aria-hidden="true">0{i}</span><h3>{esc(title)}</h3><p>{esc(body)}</p><small>{esc(examples)}</small><span class="text-link">{self.t("Explore the work", "Explorar los proyectos")} <span aria-hidden="true">→</span></span></a>'
