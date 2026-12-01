@@ -1,7 +1,7 @@
 {
   "slug": "el-oro-crop-monitoring",
   "title": "El Oro Landsat Crop Monitoring",
-  "summary": "An unsupervised Landsat NDVI anomaly-detection study for Hacienda Pozo de Piedra, Ecuador. I screened 85 complete-date satellite TIFFs, built historical pixel baselines, calibrated low-greenness thresholds and mapped candidate inspection areas, while comparing a separate 55-month seasonal method.",
+  "summary": "A Landsat crop-monitoring case study using unsupervised statistical NDVI anomaly detection—not a trained machine learning model. I analyzed 85 cloud-screened acquisitions with historical pixel-wise median baselines, quantile thresholding and connected-component clustering, and compared a separate 55-month seasonal method.",
   "categories": [
     "geospatial",
     "data-science",
@@ -26,7 +26,9 @@
     "Landsat 5/7/8/9",
     "Collection 2 Level-2",
     "NDVI",
-    "Unsupervised anomaly detection",
+    "Statistical anomaly detection",
+    "Quantile thresholding",
+    "Connected-component labeling",
     "GeoTIFF",
     "GeoJSON",
     "Raster QA"
@@ -171,8 +173,8 @@
   "topics": [],
   "methodology": {
     "eyebrow": "Methodology, explained",
-    "title": "A pixel-by-pixel historical NDVI anomaly detector",
-    "lead": "The central method was unsupervised, rule-based statistical anomaly detection—not CNN classification, XGBoost, or a model trained on labeled crop diseases. We asked: is this location less green than it typically is, after accounting for how green the whole farm is on the same day?",
+    "title": "Method: historical median baseline, quantile thresholding and spatial clustering",
+    "lead": "This was unsupervised statistical anomaly detection, not a trained machine learning classifier or a predictive crop-disease model. We used a historical pixel-wise median as the reference, a calibrated 5th-percentile residual threshold to flag unusually low NDVI, and connected-component labeling to group neighboring pixels. No CNN, XGBoost, Isolation Forest or supervised disease labels were used.",
     "steps": [
       {
         "title": "Start with real, cloud-screened Landsat images",
@@ -183,16 +185,16 @@
         "body": "Scale the Landsat Collection 2 surface-reflectance digital numbers using DN × 0.0000275 − 0.2, then compute (NIR − Red)/(NIR + Red). This measures spectral greenness, not disease or yield."
       },
       {
-        "title": "Find the usual greenness pattern for each pixel",
+        "title": "Historical pixel-wise median baseline (nonparametric reference)",
         "body": "First subtract the farm-wide median NDVI for that date from every pixel. For each pixel, take the median of those farm-relative values from all earlier accepted dates. The first 10 acquisitions provide the initial historical reference."
       },
       {
-        "title": "Score unusual departures and calibrate the cutoff",
+        "title": "Quantile thresholding (5th percentile of residuals)",
         "body": "Subtract the historical pixel reference from today's farm-relative NDVI. Using 24 calibration dates in 2017–2023, set the 5th-percentile cutoff at −0.1058286 NDVI. Apply that fixed cutoff to 31 later dates in 2024–2026."
       },
       {
-        "title": "Turn low pixels into field-inspection areas",
-        "body": "Group edge-connected low-residual pixels; at least 4 neighboring cells are needed for a single-date candidate. Separately test recurrence within 32 days only if a qualifying earlier date exists. Without that image, recurrence is unknown—not negative."
+        "title": "Connected-component labeling and a repeat-evidence rule",
+        "body": "Use SciPy's connected-component labeling (scipy.ndimage.label with 4-neighbor connectivity) to group adjacent pixels below the cutoff. A cluster of at least 4 pixels becomes a single-date inspection candidate. Only look for repeated low values within 32 days if a qualifying earlier image exists; missing comparison imagery means recurrence is unknown."
       }
     ],
     "formula_title": "The calculation behind every orange pixel",
@@ -201,7 +203,7 @@
     "example_title": "A real source-to-result example: November 24, 2026",
     "example": "The Landsat 9 TIFF LC09_L2SP_010062_20261124_02_T2.tif was compared with the other 84 earlier accepted acquisitions. Its farm median NDVI was 0.77319. After applying the −0.1058286 cutoff and spatial grouping, 27 cells formed one 2.43 ha candidate. The previous valid whole-farm image was 41 days earlier; since the recurrence window was 32 days, persistence was not assessable.",
     "comparison_title": "And the 55-month model?",
-    "comparison": "That was a separate experiment: 55 monthly median-NDVI TIFFs, a seasonally weighted historical pixel median from previous years, and a different threshold (about −0.1572). It marked 4 candidate areas totaling 5.85 ha. Those areas did not overlap the latest clear-date candidate; the outputs do not validate one another. In 21 held-out months, its seasonal MAE was 0.0516 versus 0.0514 for the simpler unweighted pixel baseline.",
+    "comparison": "The second experiment was not a trained machine learning model either. It used 55 monthly median-NDVI TIFFs and a nonparametric, seasonally weighted historical pixel median from previous years, with a separate cutoff of about −0.1572. It flagged 4 areas totaling 5.85 ha; these did not overlap the latest clear-date candidate. In 21 held-out months, its seasonal MAE was 0.0516 versus 0.0514 for an unweighted historical pixel baseline.",
     "caution": "Interpretation: these are priorities for follow-up field inspection, not confirmed crop damage. Cloud and registration artifacts, a historical parcel outline, missing dates and whole-farm declines remain limitations; no agronomist-verified disease labels were available.",
     "resources": [
       {
