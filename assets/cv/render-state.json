@@ -1,58 +1,58 @@
 {
   "data-scientist:en": {
-    "fingerprint": "26c603601838637171e8a03a94d43e767064ada490445436147b2dad424be61d",
+    "fingerprint": "a884627bbc4b6e6a489af4c892e661a590f63d4f1896512e10f92ba72188985a",
     "pages": 2
   },
   "data-scientist:es": {
-    "fingerprint": "e1a403388b994b72e5cd7cb5a438a816f6cef8db06d36f9593060bbde4993a3d",
+    "fingerprint": "83d7ccb208b87e8add9cacf4ccc80226a44009c3a516b490170659688de72dae",
     "pages": 2
   },
   "environmental-data-scientist:en": {
-    "fingerprint": "eafcdea3aa865d707befb9f905f3b630e01917d84550a8dca2e540e99ec3b0ce",
+    "fingerprint": "ad6233c1e063366b345660fdb7c41000b632988e84042d8c9b578aa79d55292d",
     "pages": 2
   },
   "environmental-data-scientist:es": {
-    "fingerprint": "c0d0ab9aa51d37ce9e136e8d1e7df3764180fd6d01054e3eb6241b47e3da21e1",
+    "fingerprint": "9870c734936ca9fb7ad53e63757293dd3229bff93f3a72050499c4006aa08684",
     "pages": 2
   },
   "geospatial-data-engineer:en": {
-    "fingerprint": "1c3fd9887b0801b51ace6dbb68ee39e97e6408aadbb026b830fb72fb544b6f80",
+    "fingerprint": "a4a1c520ed98ea8f110bedcecc67d0a4f960abdf40c151a44679e9e0c9b9b1db",
     "pages": 2
   },
   "geospatial-data-engineer:es": {
-    "fingerprint": "17a295605821fd7cacd6a1f7eaa6a5d98f09369adad538a363aedd1735416a51",
+    "fingerprint": "a29fced35ad32ba398cc3c4e6641cc56098ec0f7e877da41b7620e814eec0951",
     "pages": 2
   },
   "geospatial-data-scientist:en": {
-    "fingerprint": "cb755043ccac2fd265d8597d0b60fb2e6163c81f375597c8fccef73f15031be1",
+    "fingerprint": "b948cefb3c2df399dda090829dec2257d72dc96849f2add2a57de030335fdfca",
     "pages": 2
   },
   "geospatial-data-scientist:es": {
-    "fingerprint": "5e4ddbf676ab3282de05c11f0fd7d4bc6cc99a381994db28fc140255894df226",
+    "fingerprint": "94e3cd375e0d5767f363d9ea7e3c4202ca0e400ec62123e0f9463edb30351bd8",
     "pages": 2
   },
   "geospatial-data-specialist:en": {
-    "fingerprint": "f437f5fb461511d9c72d108639f4bc42ecdee0b34548b7b7a126c36b0ef4e85d",
+    "fingerprint": "932476335c0e2362ea45d408f47847f594260032a6a81bc234c8e9c898dbe943",
     "pages": 2
   },
   "geospatial-data-specialist:es": {
-    "fingerprint": "8870dd2087c45835d136deea2d4da2a1c0c3c77bca3abc1d9075a254139cfb17",
+    "fingerprint": "4837ab23d620b9e521ae711d6c9819ff79db8ba197d75d96b4f0293944534965",
     "pages": 2
   },
   "master:en": {
-    "fingerprint": "49feaadd1e94678092c5e9cb58c3f7f4b7ce5dc93c55ddd65e4785719c4d0b71",
+    "fingerprint": "5136e7e391800326557607b6cf1513bdb4e7218f7716c11c8371bc711460d7bc",
     "pages": 5
   },
   "master:es": {
-    "fingerprint": "13de84062b75e2c96faffb855022ab7f48a00c2583af3982dc1f75cdd1b2c0f6",
+    "fingerprint": "c3e5f999ab7a0b44c1bfa5da5e5840b9735f17e87f4783ccdc90319f7c0f2d4a",
     "pages": 5
   },
   "spatial-analyst:en": {
-    "fingerprint": "332a8cf2ffe8a7c478d7032ac33b87271c33f1f5c46287564427bc26c6fe9a6f",
+    "fingerprint": "26ab7f98797da8202f57a5ea33eab9f787c7493b3b443d238a5388772355be05",
     "pages": 2
   },
   "spatial-analyst:es": {
-    "fingerprint": "6cfea4057f9a3bcc979929d06a4471e09f3117ad668d7cafe1e475ad875f3e87",
+    "fingerprint": "5e00027d925c9048841d655d4982af5c74d54b02619591072adf1d371650fa99",
     "pages": 2
   }
 }
