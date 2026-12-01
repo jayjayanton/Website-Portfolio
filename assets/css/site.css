@@ -238,7 +238,7 @@ select { appearance: none; padding-right: 2.75rem; background-image: url("data:i
 .method-formula-card { padding: 1.05rem 1.35rem; background: #fff; border: 1px solid var(--line); border-radius: 0.7rem; }
 .method-formula-card .method-formula-label { margin: 0 0 0.45rem; color: var(--accent-dark); font-size: 0.85rem; line-height: 1.5; font-weight: 700; }
 .method-math-scroll { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0 0.4rem; scrollbar-width: thin; }
-.method-math-scroll math { display: block; width: max-content; max-width: none; margin: 0 auto; font-size: 1.38rem; color: var(--ink); font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "DejaVu Serif", serif; }
+.method-math-scroll math { width: max-content; max-width: none; margin: 0 auto; font-size: 1.38rem; color: var(--ink); font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "DejaVu Serif", serif; }
 .method-equations > p { color: var(--muted); font-size: 0.91rem; }
 .method-interpretation { margin-top: 1.5rem; }
 .method-interpretation h3:not(:first-child) { margin-top: 1.4rem; }
