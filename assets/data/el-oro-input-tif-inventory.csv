@@ -139,15 +139,15 @@ monthly,2026-08,data/monthly/2026-08.tif,,band 7 monthly NDVI input to seasonal 
 monthly,2026-09,data/monthly/2026-09.tif,,band 7 monthly NDVI input to seasonal model
 monthly,2026-10,data/monthly/2026-10.tif,,band 7 monthly NDVI input to seasonal model
 monthly,2026-11,data/monthly/2026-11.tif,,band 7 monthly NDVI input to seasonal model
-annual-reference,2015,data/yearly/2015.tif,,context composite, not used by anomaly scripts
-annual-reference,2016,data/yearly/2016.tif,,context composite, not used by anomaly scripts
-annual-reference,2017,data/yearly/2017.tif,,context composite, not used by anomaly scripts
-annual-reference,2018,data/yearly/2018.tif,,context composite, not used by anomaly scripts
-annual-reference,2019,data/yearly/2019.tif,,context composite, not used by anomaly scripts
-annual-reference,2020,data/yearly/2020.tif,,context composite, not used by anomaly scripts
-annual-reference,2021,data/yearly/2021.tif,,context composite, not used by anomaly scripts
-annual-reference,2022,data/yearly/2022.tif,,context composite, not used by anomaly scripts
-annual-reference,2023,data/yearly/2023.tif,,context composite, not used by anomaly scripts
-annual-reference,2024,data/yearly/2024.tif,,context composite, not used by anomaly scripts
-annual-reference,2025,data/yearly/2025.tif,,context composite, not used by anomaly scripts
-annual-reference,2026,data/yearly/2026.tif,,context composite, not used by anomaly scripts
+annual-reference,2015,data/yearly/2015.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2016,data/yearly/2016.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2017,data/yearly/2017.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2018,data/yearly/2018.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2019,data/yearly/2019.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2020,data/yearly/2020.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2021,data/yearly/2021.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2022,data/yearly/2022.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2023,data/yearly/2023.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2024,data/yearly/2024.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2025,data/yearly/2025.tif,,"context composite, not used by anomaly scripts"
+annual-reference,2026,data/yearly/2026.tif,,"context composite, not used by anomaly scripts"
