@@ -1,0 +1,153 @@
+experiment,date_or_period,relative_tif,usgs_product_id,purpose
+clear-sky,2000-05-08,clear-sky/inputs/source_images/2000/LE07_L2SP_010062_20000508_02_T2.tif,LE07_L2SP_010062_20000508_20200918_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2000-05-15,clear-sky/inputs/source_images/2000/LE07_L2SP_011062_20000515_02_T1.tif,LE07_L2SP_011062_20000515_20200918_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2000-05-31,clear-sky/inputs/source_images/2000/LE07_L2SP_011062_20000531_02_T1.tif,LE07_L2SP_011062_20000531_20200918_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2000-11-23,clear-sky/inputs/source_images/2000/LE07_L2SP_011062_20001123_02_T1.tif,LE07_L2SP_011062_20001123_20200917_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2000-12-25,clear-sky/inputs/source_images/2000/LE07_L2SP_011062_20001225_02_T1.tif,LE07_L2SP_011062_20001225_20200917_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2001-01-27,clear-sky/inputs/source_images/2001/LT05_L2SP_010062_20010127_02_T1.tif,LT05_L2SP_010062_20010127_20200906_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2001-02-04,clear-sky/inputs/source_images/2001/LE07_L2SP_010062_20010204_02_T2.tif,LE07_L2SP_010062_20010204_20200917_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2001-02-11,clear-sky/inputs/source_images/2001/LE07_L2SP_011062_20010211_02_T1.tif,LE07_L2SP_011062_20010211_20200917_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2001-05-02,clear-sky/inputs/source_images/2001/LE07_L2SP_011062_20010502_02_T1.tif,LE07_L2SP_011062_20010502_20200917_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2002-02-07,clear-sky/inputs/source_images/2002/LE07_L2SP_010062_20020207_02_T1.tif,LE07_L2SP_010062_20020207_20200916_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2002-05-14,clear-sky/inputs/source_images/2002/LE07_L2SP_010062_20020514_02_T1.tif,LE07_L2SP_010062_20020514_20200916_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2002-10-21,clear-sky/inputs/source_images/2002/LE07_L2SP_010062_20021021_02_T2.tif,LE07_L2SP_010062_20021021_20200916_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2003-01-16,clear-sky/inputs/source_images/2003/LE07_L2SP_011062_20030116_02_T1.tif,LE07_L2SP_011062_20030116_20200916_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2003-04-06,clear-sky/inputs/source_images/2003/LE07_L2SP_011062_20030406_02_T1.tif,LE07_L2SP_011062_20030406_20200916_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2003-04-15,clear-sky/inputs/source_images/2003/LE07_L2SP_010062_20030415_02_T1.tif,LE07_L2SP_010062_20030415_20200915_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2013-06-05,clear-sky/inputs/source_images/2013/LC08_L2SP_010062_20130605_02_T2.tif,LC08_L2SP_010062_20130605_20200913_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2014-03-04,clear-sky/inputs/source_images/2014/LC08_L2SP_010062_20140304_02_T1.tif,LC08_L2SP_010062_20140304_20200911_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2014-03-27,clear-sky/inputs/source_images/2014/LC08_L2SP_011062_20140327_02_T1.tif,LC08_L2SP_011062_20140327_20200911_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2014-04-05,clear-sky/inputs/source_images/2014/LC08_L2SP_010062_20140405_02_T1.tif,LC08_L2SP_010062_20140405_20200911_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2014-07-10,clear-sky/inputs/source_images/2014/LC08_L2SP_010062_20140710_02_T1.tif,LC08_L2SP_010062_20140710_20200911_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2014-12-17,clear-sky/inputs/source_images/2014/LC08_L2SP_010062_20141217_02_T1.tif,LC08_L2SP_010062_20141217_20200910_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2015-01-02,clear-sky/inputs/source_images/2015/LC08_L2SP_010062_20150102_02_T1.tif,LC08_L2SP_010062_20150102_20200910_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2015-05-10,clear-sky/inputs/source_images/2015/LC08_L2SP_010062_20150510_02_T1.tif,LC08_L2SP_010062_20150510_20201015_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2015-08-14,clear-sky/inputs/source_images/2015/LC08_L2SP_010062_20150814_02_T2.tif,LC08_L2SP_010062_20150814_20200908_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2016-01-05,clear-sky/inputs/source_images/2016/LC08_L2SP_010062_20160105_02_T1.tif,LC08_L2SP_010062_20160105_20200907_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2016-04-26,clear-sky/inputs/source_images/2016/LC08_L2SP_010062_20160426_02_T1.tif,LC08_L2SP_010062_20160426_20200907_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2016-05-03,clear-sky/inputs/source_images/2016/LC08_L2SP_011062_20160503_02_T1.tif,LC08_L2SP_011062_20160503_20200907_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2016-06-29,clear-sky/inputs/source_images/2016/LC08_L2SP_010062_20160629_02_T1.tif,LC08_L2SP_010062_20160629_20200906_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2016-10-10,clear-sky/inputs/source_images/2016/LC08_L2SP_011062_20161010_02_T1.tif,LC08_L2SP_011062_20161010_20200906_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2016-12-22,clear-sky/inputs/source_images/2016/LC08_L2SP_010062_20161222_02_T1.tif,LC08_L2SP_010062_20161222_20200905_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2017-02-15,clear-sky/inputs/source_images/2017/LC08_L2SP_011062_20170215_02_T1.tif,LC08_L2SP_011062_20170215_20200905_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2017-03-19,clear-sky/inputs/source_images/2017/LC08_L2SP_011062_20170319_02_T1.tif,LC08_L2SP_011062_20170319_20200904_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2017-04-20,clear-sky/inputs/source_images/2017/LC08_L2SP_011062_20170420_02_T1.tif,LC08_L2SP_011062_20170420_20201015_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2018-05-02,clear-sky/inputs/source_images/2018/LC08_L2SP_010062_20180502_02_T1.tif,LC08_L2SP_010062_20180502_20200901_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2018-06-03,clear-sky/inputs/source_images/2018/LC08_L2SP_010062_20180603_02_T1.tif,LC08_L2SP_010062_20180603_20200831_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2019-03-02,clear-sky/inputs/source_images/2019/LC08_L2SP_010062_20190302_02_T1.tif,LC08_L2SP_010062_20190302_20200829_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2019-04-10,clear-sky/inputs/source_images/2019/LC08_L2SP_011062_20190410_02_T1.tif,LC08_L2SP_011062_20190410_20200828_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2019-04-26,clear-sky/inputs/source_images/2019/LC08_L2SP_011062_20190426_02_T1.tif,LC08_L2SP_011062_20190426_20200829_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2019-05-21,clear-sky/inputs/source_images/2019/LC08_L2SP_010062_20190521_02_T1.tif,LC08_L2SP_010062_20190521_20200828_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2020-02-17,clear-sky/inputs/source_images/2020/LC08_L2SP_010062_20200217_02_T1.tif,LC08_L2SP_010062_20200217_20200823_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2020-03-04,clear-sky/inputs/source_images/2020/LC08_L2SP_010062_20200304_02_T1.tif,LC08_L2SP_010062_20200304_20200822_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2020-04-21,clear-sky/inputs/source_images/2020/LC08_L2SP_010062_20200421_02_T1.tif,LC08_L2SP_010062_20200421_20200822_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2021-03-14,clear-sky/inputs/source_images/2021/LC08_L2SP_011062_20210314_02_T1.tif,LC08_L2SP_011062_20210314_20210328_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2022-03-10,clear-sky/inputs/source_images/2022/LC08_L2SP_010062_20220310_02_T1.tif,LC08_L2SP_010062_20220310_20220321_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2022-04-03,clear-sky/inputs/source_images/2022/LC09_L2SP_010062_20220403_02_T1.tif,LC09_L2SP_010062_20220403_20220405_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2022-05-13,clear-sky/inputs/source_images/2022/LC08_L2SP_010062_20220513_02_T2.tif,LC08_L2SP_010062_20220513_20220519_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2022-06-30,clear-sky/inputs/source_images/2022/LC08_L2SP_010062_20220630_02_T1.tif,LC08_L2SP_010062_20220630_20220707_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-02-09,clear-sky/inputs/source_images/2023/LC08_L2SP_010062_20230209_02_T1.tif,LC08_L2SP_010062_20230209_20230217_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-03-28,clear-sky/inputs/source_images/2023/LC09_L2SP_011062_20230328_02_T1.tif,LC09_L2SP_011062_20230328_20230330_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-04-29,clear-sky/inputs/source_images/2023/LC09_L2SP_011062_20230429_02_T1.tif,LC09_L2SP_011062_20230429_20230501_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-05-08,clear-sky/inputs/source_images/2023/LC09_L2SP_010062_20230508_02_T1.tif,LC09_L2SP_010062_20230508_20230510_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-05-16,clear-sky/inputs/source_images/2023/LC08_L2SP_010062_20230516_02_T1.tif,LC08_L2SP_010062_20230516_20230523_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-12-02,clear-sky/inputs/source_images/2023/LC09_L2SP_010062_20231202_02_T1.tif,LC09_L2SP_010062_20231202_20231203_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2023-12-26,clear-sky/inputs/source_images/2023/LC08_L2SP_010062_20231226_02_T2.tif,LC08_L2SP_010062_20231226_20240104_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-02-27,clear-sky/inputs/source_images/2024/LC09_L2SP_011062_20240227_02_T1.tif,LC09_L2SP_011062_20240227_20240228_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-02-28,clear-sky/inputs/source_images/2024/LC08_L2SP_010062_20240228_02_T1.tif,LC08_L2SP_010062_20240228_20240313_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-03-14,clear-sky/inputs/source_images/2024/LC09_L2SP_011062_20240314_02_T1.tif,LC09_L2SP_011062_20240314_20240315_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-04-07,clear-sky/inputs/source_images/2024/LC08_L2SP_011062_20240407_02_T1.tif,LC08_L2SP_011062_20240407_20240418_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-04-16,clear-sky/inputs/source_images/2024/LC08_L2SP_010062_20240416_02_T1.tif,LC08_L2SP_010062_20240416_20240423_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-07-04,clear-sky/inputs/source_images/2024/LC09_L2SP_011062_20240704_02_T1.tif,LC09_L2SP_011062_20240704_20240705_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2024-09-06,clear-sky/inputs/source_images/2024/LC09_L2SP_011062_20240906_02_T1.tif,LC09_L2SP_011062_20240906_20240907_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-01-28,clear-sky/inputs/source_images/2025/LC09_L2SP_011062_20250128_02_T1.tif,LC09_L2SP_011062_20250128_20250129_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-02-05,clear-sky/inputs/source_images/2025/LC08_L2SP_011062_20250205_02_T1.tif,LC08_L2SP_011062_20250205_20250214_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-03-10,clear-sky/inputs/source_images/2025/LC09_L2SP_010062_20250310_02_T1.tif,LC09_L2SP_010062_20250310_20250311_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-03-17,clear-sky/inputs/source_images/2025/LC09_L2SP_011062_20250317_02_T1.tif,LC09_L2SP_011062_20250317_20250318_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-03-18,clear-sky/inputs/source_images/2025/LC08_L2SP_010062_20250318_02_T1.tif,LC08_L2SP_010062_20250318_20250327_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-04-10,clear-sky/inputs/source_images/2025/LC08_L2SP_011062_20250410_02_T1.tif,LC08_L2SP_011062_20250410_20250416_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-04-19,clear-sky/inputs/source_images/2025/LC08_L2SP_010062_20250419_02_T1.tif,LC08_L2SP_010062_20250419_20250425_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-04-26,clear-sky/inputs/source_images/2025/LC08_L2SP_011062_20250426_02_T1.tif,LC08_L2SP_011062_20250426_20250507_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2025-05-13,clear-sky/inputs/source_images/2025/LC09_L2SP_010062_20250513_02_T1.tif,LC09_L2SP_010062_20250513_20250515_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-03-04,clear-sky/inputs/source_images/2026/LC09_L2SP_011062_20260304_02_T2.tif,LC09_L2SP_011062_20260304_20260305_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-03-05,clear-sky/inputs/source_images/2026/LC08_L2SP_010062_20260305_02_T2.tif,LC08_L2SP_010062_20260305_20260313_02_T2,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-03-20,clear-sky/inputs/source_images/2026/LC09_L2SP_011062_20260320_02_T1.tif,LC09_L2SP_011062_20260320_20260324_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-03-21,clear-sky/inputs/source_images/2026/LC08_L2SP_010062_20260321_02_T1.tif,LC08_L2SP_010062_20260321_20260329_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-03-28,clear-sky/inputs/source_images/2026/LC08_L2SP_011062_20260328_02_T1.tif,LC08_L2SP_011062_20260328_20260406_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-04-06,clear-sky/inputs/source_images/2026/LC08_L2SP_010062_20260406_02_T1.tif,LC08_L2SP_010062_20260406_20260416_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-04-14,clear-sky/inputs/source_images/2026/LC09_L2SP_010062_20260414_02_T1.tif,LC09_L2SP_010062_20260414_20260415_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-04-22,clear-sky/inputs/source_images/2026/LC08_L2SP_010062_20260422_02_T1.tif,LC08_L2SP_010062_20260422_20260501_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-04-30,clear-sky/inputs/source_images/2026/LC09_L2SP_010062_20260430_02_T1.tif,LC09_L2SP_010062_20260430_20260501_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-06-24,clear-sky/inputs/source_images/2026/LC09_L2SP_011062_20260624_02_T1.tif,LC09_L2SP_011062_20260624_20260625_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-07-11,clear-sky/inputs/source_images/2026/LC08_L2SP_010062_20260711_02_T1.tif,LC08_L2SP_010062_20260711_20260720_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-07-19,clear-sky/inputs/source_images/2026/LC09_L2SP_010062_20260719_02_T1.tif,LC09_L2SP_010062_20260719_20260721_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-09-12,clear-sky/inputs/source_images/2026/LC09_L2SP_011062_20260912_02_T1.tif,LC09_L2SP_011062_20260912_20260913_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-10-14,clear-sky/inputs/source_images/2026/LC09_L2SP_011062_20261014_02_T1.tif,LC09_L2SP_011062_20261014_20261022_02_T1,whole-farm clear-date NDVI (DN+QA)
+clear-sky,2026-11-24,clear-sky/inputs/source_images/2026/LC09_L2SP_010062_20261124_02_T2.tif,LC09_L2SP_010062_20261124_20261125_02_T2,whole-farm clear-date NDVI (DN+QA)
+monthly,2015-08,data/monthly/2015-08.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2016-01,data/monthly/2016-01.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2016-04,data/monthly/2016-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2016-05,data/monthly/2016-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2016-06,data/monthly/2016-06.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2016-10,data/monthly/2016-10.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2016-12,data/monthly/2016-12.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2017-02,data/monthly/2017-02.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2017-03,data/monthly/2017-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2017-04,data/monthly/2017-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2017-05,data/monthly/2017-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2018-01,data/monthly/2018-01.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2018-04,data/monthly/2018-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2018-05,data/monthly/2018-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2018-06,data/monthly/2018-06.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2019-03,data/monthly/2019-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2019-04,data/monthly/2019-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2019-05,data/monthly/2019-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2020-02,data/monthly/2020-02.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2020-03,data/monthly/2020-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2020-04,data/monthly/2020-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2021-01,data/monthly/2021-01.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2021-03,data/monthly/2021-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2022-03,data/monthly/2022-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2022-04,data/monthly/2022-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2022-05,data/monthly/2022-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2022-06,data/monthly/2022-06.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-01,data/monthly/2023-01.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-02,data/monthly/2023-02.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-03,data/monthly/2023-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-04,data/monthly/2023-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-05,data/monthly/2023-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-07,data/monthly/2023-07.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2023-12,data/monthly/2023-12.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2024-02,data/monthly/2024-02.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2024-03,data/monthly/2024-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2024-04,data/monthly/2024-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2024-06,data/monthly/2024-06.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2024-07,data/monthly/2024-07.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2024-09,data/monthly/2024-09.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2025-01,data/monthly/2025-01.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2025-02,data/monthly/2025-02.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2025-03,data/monthly/2025-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2025-04,data/monthly/2025-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2025-05,data/monthly/2025-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-01,data/monthly/2026-01.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-03,data/monthly/2026-03.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-04,data/monthly/2026-04.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-05,data/monthly/2026-05.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-06,data/monthly/2026-06.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-07,data/monthly/2026-07.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-08,data/monthly/2026-08.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-09,data/monthly/2026-09.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-10,data/monthly/2026-10.tif,,band 7 monthly NDVI input to seasonal model
+monthly,2026-11,data/monthly/2026-11.tif,,band 7 monthly NDVI input to seasonal model
+annual-reference,2015,data/yearly/2015.tif,,context composite, not used by anomaly scripts
+annual-reference,2016,data/yearly/2016.tif,,context composite, not used by anomaly scripts
+annual-reference,2017,data/yearly/2017.tif,,context composite, not used by anomaly scripts
+annual-reference,2018,data/yearly/2018.tif,,context composite, not used by anomaly scripts
+annual-reference,2019,data/yearly/2019.tif,,context composite, not used by anomaly scripts
+annual-reference,2020,data/yearly/2020.tif,,context composite, not used by anomaly scripts
+annual-reference,2021,data/yearly/2021.tif,,context composite, not used by anomaly scripts
+annual-reference,2022,data/yearly/2022.tif,,context composite, not used by anomaly scripts
+annual-reference,2023,data/yearly/2023.tif,,context composite, not used by anomaly scripts
+annual-reference,2024,data/yearly/2024.tif,,context composite, not used by anomaly scripts
+annual-reference,2025,data/yearly/2025.tif,,context composite, not used by anomaly scripts
+annual-reference,2026,data/yearly/2026.tif,,context composite, not used by anomaly scripts
