@@ -137,7 +137,7 @@ The PDF workflow commits all downloads. The separate validation workflow has rea
 
 ### Complete Spanish and English routes
 
-Existing English pages retain their URLs. Spanish copies of the six general pages and fifteen case studies use `es/`; explicit CV language URLs remain under `cv/`. Generate all 56 pages together. A global header control links each document to its corresponding language version, including the same focused CV when applicable. Navigation and internal case-study links preserve the selected language, while assets and external sources remain shared.
+Existing English pages retain their URLs. Spanish copies of the six general pages and sixteen case studies use `es/`; explicit CV language URLs remain under `cv/`. Generate all 58 pages together. A global header control links each document to its corresponding language version, including the same focused CV when applicable. Navigation and internal case-study links preserve the selected language, while assets and external sources remain shared.
 
 `tools/localization.py` resolves body links from their logical source page into the destination route. Keep the two language links explicit and outside that rewrite so they remain language choices. The resolver also localizes absolute portfolio links in Spanish CVs while retaining absolute URLs for PDF portability. Do not redirect external application, repository or publication URLs.
 
