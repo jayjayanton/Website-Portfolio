@@ -1,0 +1,171 @@
+{
+  "slug": "el-oro-crop-monitoring",
+  "title": "El Oro Landsat Crop Monitoring",
+  "summary": "A traceable Landsat scouting study of Hacienda Pozo de Piedra, Ecuador: 85 clear-date source TIFFs and a separate 55-month composite model were used to examine localized NDVI anomalies, with quality controls, reproducible methods and explicit limits on agronomic interpretation.",
+  "categories": [
+    "geospatial",
+    "data-science",
+    "engineering"
+  ],
+  "status": "Completed exploratory analysis",
+  "status_key": "delivered",
+  "role": "Independent geospatial data scientist & developer",
+  "context": "Independent research case study for a historically mapped banana estate near Machala, El Oro, Ecuador.",
+  "period": "2000–2026 imagery; 2026 scouting analysis",
+  "image": {
+    "src": "/images/pozo-de-piedra-clear-sky-november-2026.png",
+    "alt": "Original three-panel Landsat analysis showing observed 2026 NDVI, localized residual, and candidate inspection area at Hacienda Pozo de Piedra.",
+    "caption": "Original November 24, 2026 output. Orange indicates a single-date scouting candidate, not confirmed crop damage.",
+    "kind": "research"
+  },
+  "technologies": [
+    "Python",
+    "GDAL",
+    "NumPy",
+    "SciPy",
+    "Landsat 5/7/8/9",
+    "Collection 2 Level-2",
+    "NDVI",
+    "GeoTIFF",
+    "GeoJSON",
+    "Raster QA"
+  ],
+  "problem": "Satellite maps can highlight unusual patches on agricultural land, but an apparent change may come from clouds, acquisition gaps, misregistration or natural differences between parts of a farm. The challenge was to trace real imagery through an auditable workflow and generate defensible inspection priorities without calling an unverified NDVI anomaly a crop-health diagnosis.",
+  "contribution": "I developed and documented two experimental Landsat NDVI anomaly workflows, organized the cropped source rasters and quality records, built per-pixel historical comparisons, evaluated held-out imagery, and produced georeferenced maps and scouting polygons. I also linked every committed model input TIFF to its source or composite period and made the processing assumptions and limitations explicit.",
+  "approach": [
+    {
+      "title": "Define and trace the study area and actual Landsat inputs",
+      "body": "Use the historical Hacienda Pozo de Piedra cadastre polygon (about 69.78 ha), a consistent 30 m raster grid and a verified inventory of 85 complete-farm clear-date TIFFs. Keep USGS Collection 2 Level-2 product IDs, source filenames, acquisition dates and rejected-scene records linked to every observation."
+    },
+    {
+      "title": "Screen usable imagery and calculate reflectance-based NDVI",
+      "body": "Apply Landsat QA and bright-neutral checks, retain the original red and near-infrared digital numbers, scale surface reflectance correctly, and calculate NDVI for all 778 farm cells on each accepted date. Preserve gaps instead of interpolating or silently combining acquisitions."
+    },
+    {
+      "title": "Score local departures against a historical pixel baseline",
+      "body": "Compare each pixel with its own prior relative greenness, after removing the same-date farm median. Calibrate one low-residual cutoff from 24 dates in 2017–2023; evaluate 31 later dates in 2024–2026; group edge-connected low cells, and check repeat evidence only when another whole-farm image falls within 32 days."
+    },
+    {
+      "title": "Compare a separate monthly-composite method",
+      "body": "Independently analyze 55 full-coverage monthly NDVI composites using a calendar-weighted pixel reference from earlier years, test it over 21 held-out months and map candidates that have at least 2 valid dates per pixel. Preserve the differences between this experiment and the 85-date whole-farm analysis instead of treating the maps as confirmations."
+    },
+    {
+      "title": "Publish interpretable outputs and file-level provenance",
+      "body": "Deliver original NDVI/residual maps, candidate polygons, date-coverage tables, and a 152-entry TIFF inventory covering actual inputs and annual context imagery. Document the source-to-result chain and state where archived rasters, scene availability and field observations constrain reproducibility and interpretation."
+    }
+  ],
+  "outcome": "The November 24, 2026 complete-date analysis identified one 27-cell candidate covering about 2.43 ha. The previous accepted observation was 41 days earlier, beyond the 32-day persistence window, so a repeated signal could not be assessed. A different 55-composite experiment flagged 4 areas totaling 5.85 ha, but their footprints did not coincide. The result is a transparent field-scouting prioritization workflow, not an independently validated crop-disease model.",
+  "learning": "For operational remote sensing, provenance and acquisition coverage matter as much as the anomaly score. A physically meaningful but incomplete image history should produce an honest 'comparison unavailable' result rather than false certainty. Comparing simple baselines before adding model complexity also improves the quality of scientific claims.",
+  "limitations": [
+    "The 2016 historical cadastral boundary was applied across 2000–2026 imagery; current planted limits and past land use were not surveyed.",
+    "The latest Landsat 9 observation was Tier 2; cloud/haze, registration and 30 m edge effects can change apparent small-patch boundaries.",
+    "The archive is temporally sparse. The 55 monthly composites are derived products; the older extraction's full raw scene packages are not all committed.",
+    "NDVI residuals are not diagnoses or yield forecasts. No independent agronomist-verified crop-health labels were available to evaluate field accuracy."
+  ],
+  "evidence": [
+    {
+      "title": "Two original maps from separate analyses",
+      "body": "Both figures were generated from the saved analysis outputs. The first shows the latest single-date anomaly; the second shows the older monthly-composite zones. Their candidate polygons are not interchangeable and do not independently confirm the same patch.",
+      "images": [
+        {
+          "src": "/images/pozo-de-piedra-clear-sky-november-2026.png",
+          "alt": "Original Landsat NDVI, residual, and single-date candidate figure for November 24, 2026.",
+          "caption": "Latest complete-farm observation, November 24, 2026: one orange single-date inspection candidate; repeat evidence unavailable.",
+          "kind": "research"
+        },
+        {
+          "src": "/images/pozo-de-piedra-monthly-inspection-2026.png",
+          "alt": "Original November 2026 monthly NDVI composite and four candidate field inspection zones.",
+          "caption": "Separate monthly-composite method: 4 prioritized areas totaling 5.85 ha, not the newer clear-date candidate.",
+          "kind": "research"
+        }
+      ]
+    },
+    {
+      "title": "From exact source TIFF to a result",
+      "body": "These identifiers distinguish original scene rasters, derived monthly composites, and scored outputs. The full 152-file inventory is downloadable from the linked methodology.",
+      "images": [],
+      "table": {
+        "headers": [
+          "Stage",
+          "Traceable file or count",
+          "Processing step"
+        ],
+        "rows": [
+          [
+            "Latest Landsat source TIFF",
+            "LC09_L2SP_010062_20261124_02_T2.tif",
+            "Landsat 9, Tier 2; reflectance-scaled red/NIR bands used to calculate farm NDVI."
+          ],
+          [
+            "Whole-farm temporal reference",
+            "85 acquisition TIFFs, 2000–2026",
+            "Audited complete-date NDVI series; pixel offsets calibrated and tested separately."
+          ],
+          [
+            "Earlier monthly model",
+            "55 data/monthly/*.tif files",
+            "Reads band 7 (median NDVI) and band 9 (valid observation-date count)."
+          ],
+          [
+            "Outputs, not source input",
+            "4-band clear-date and 5-band monthly GeoTIFF outputs",
+            "Observed NDVI, baseline, residual and candidate/inspection class; two different rules."
+          ]
+        ]
+      }
+    },
+    {
+      "title": "What the retrospective metrics actually measure",
+      "body": "The evaluation compares imagery-derived spatial NDVI baselines, not predictions against measured crop health, yield or disease labels.",
+      "images": [],
+      "table": {
+        "headers": [
+          "Experiment",
+          "Image-based result",
+          "Interpretive limit"
+        ],
+        "rows": [
+          [
+            "Clear-date holdout (31 dates)",
+            "MAE 0.02518 pixel reference versus 0.03878 farm-median reference",
+            "No independently verified crop-health labels"
+          ],
+          [
+            "Monthly holdout (21 months)",
+            "MAE 0.0516 seasonal; 0.0514 unweighted pixel baseline",
+            "The seasonal method did not beat the simpler pixel comparator"
+          ],
+          [
+            "Latest repeat check",
+            "41-day acquisition gap exceeded the 32-day check window",
+            "Repeat evidence unavailable, not a negative finding"
+          ]
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "label": "Read the public methodology",
+      "url": "https://github.com/jayjayanton/Website-Portfolio/blob/main/docs/el-oro-crop-monitoring-methodology.md",
+      "kind": "research"
+    },
+    {
+      "label": "Inspect the complete TIFF inventory",
+      "url": "https://github.com/jayjayanton/Website-Portfolio/blob/main/assets/data/el-oro-input-tif-inventory.csv",
+      "kind": "data"
+    },
+    {
+      "label": "USGS Landsat Collection 2 documentation",
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance",
+      "kind": "research"
+    }
+  ],
+  "related": [
+    "quito-urban-expansion",
+    "nasa-water-resources",
+    "land-use-dynamics"
+  ],
+  "topics": []
+}
