@@ -11,11 +11,12 @@
   "github": "https://github.com/jayjayanton",
   "cv": "cv.html",
   "featured": [
+    "el-oro-crop-monitoring",
     "predio-ai",
-    "land-use-dynamics",
-    "orphaned-wells"
+    "land-use-dynamics"
   ],
   "project_order": [
+    "el-oro-crop-monitoring",
     "predio-ai",
     "land-use-dynamics",
     "orphaned-wells",
