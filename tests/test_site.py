@@ -21,6 +21,7 @@ from check_links import audit_site, public_pages, read_document  # noqa: E402
 
 
 CANONICAL_PROJECTS = {
+    "el-oro-crop-monitoring",
     "carbon-storage-atlas",
     "coal-ash-modeling",
     "colombia-deforestation",
