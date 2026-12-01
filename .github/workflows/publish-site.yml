@@ -1,0 +1,62 @@
+name: Build and publish portfolio pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/site.json"
+      - "content/es/site.json"
+      - "content/case-studies/**"
+      - "content/es/case-studies/**"
+      - "content/image-dimensions.json"
+      - "templates/**"
+      - "tools/build.py"
+      - "tests/test_localization.py"
+      - ".github/workflows/publish-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-site:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Rebuild bilingual pages and sitemap
+        run: python3 tools/build.py
+
+      - name: Test generated pages, links, translations and filters
+        run: |
+          python3 -m unittest discover -s tests -v
+          node --test tests/*.mjs
+
+      - name: Commit generated pages to GitHub Pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' 'projects/*.html' 'es/*.html' 'es/projects/*.html' 'cv/*.html' 'sitemap.xml'
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish rebuilt bilingual portfolio pages"
+            git push origin HEAD:main
+          fi
