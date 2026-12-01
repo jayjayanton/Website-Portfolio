@@ -286,7 +286,12 @@ class BilingualPublishedSiteTests(unittest.TestCase):
             for important in ("85", "778", "0.0000275", "0.1058286", "32", "27", "2.43", "55", "5.85"):
                 self.assertIn(important, body, f"{path}: missing methodology detail {important}")
             self.assertEqual(len(section.one("ol", **{"class": "method-steps"}).select("li")), 5)
-            self.assertTrue(section.select("pre"), f"{path}: missing actual anomaly equations")
+            self.assertFalse(section.select("pre"), f"{path}: equations should not look like terminal code")
+            equations = section.select("math")
+            self.assertEqual(len(equations), 5, f"{path}: expected five typeset equations")
+            self.assertTrue(equations[0].select("mfrac"), f"{path}: NDVI requires a real fraction")
+            self.assertTrue(all(eq.select("msub") for eq in equations[:4]), f"{path}: missing subscripts")
+            self.assertEqual(len(section.select("div", **{"class": "method-formula-card"})), 5)
             self.assertTrue(any(link.attrs.get("href", "").endswith("el-oro-input-tif-inventory.csv")
                                 for link in section.select("a")), f"{path}: missing TIFF provenance")
             self.assertTrue(any(link.attrs.get("href") == "#methodology"
