@@ -234,8 +234,11 @@ select { appearance: none; padding-right: 2.75rem; background-image: url("data:i
 .method-steps h3, .method-equations h3, .method-interpretation h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
 .method-steps p { max-width: 78ch; margin: 0; line-height: 1.7; }
 .method-equations { margin-top: 1.75rem; }
-.method-equations pre { overflow-x: auto; margin: 0.85rem 0; padding: 1.15rem; background: #282630; color: #f5f3f7; border-radius: 0.55rem; font-size: 0.87rem; line-height: 1.8; tab-size: 2; }
-.method-equations code { white-space: pre; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.method-formula-list { display: grid; gap: 0.85rem; margin: 1.1rem 0; }
+.method-formula-card { padding: 1.05rem 1.35rem; background: #fff; border: 1px solid var(--line); border-radius: 0.7rem; }
+.method-formula-card .method-formula-label { margin: 0 0 0.45rem; color: var(--accent-dark); font-size: 0.85rem; line-height: 1.5; font-weight: 700; }
+.method-math-scroll { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0 0.4rem; scrollbar-width: thin; }
+.method-math-scroll math { display: block; width: max-content; max-width: none; margin: 0 auto; font-size: 1.38rem; color: var(--ink); font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "DejaVu Serif", serif; }
 .method-equations > p { color: var(--muted); font-size: 0.91rem; }
 .method-interpretation { margin-top: 1.5rem; }
 .method-interpretation h3:not(:first-child) { margin-top: 1.4rem; }
@@ -617,4 +620,4 @@ a.contact-card:hover { border-color: #a99dce; box-shadow: var(--shadow); }
   .cv-targeted .cv-compact-skills p { margin-bottom: 3pt; }
 }
 
-@media (max-width: 48rem) { .method-explainer { padding: 1.35rem; } .method-steps li { grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0.6rem; } .method-equations pre { font-size: 0.77rem; } }
+@media (max-width: 48rem) { .method-explainer { padding: 1.35rem; } .method-steps li { grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0.6rem; } .method-formula-card { padding: 0.85rem 0.95rem; } .method-math-scroll math { font-size: 1.12rem; margin-inline: 0; } }
