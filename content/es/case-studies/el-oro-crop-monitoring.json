@@ -1,7 +1,7 @@
 {
   "slug": "el-oro-crop-monitoring",
   "title": "Monitoreo de cultivos con Landsat en El Oro",
-  "summary": "Estudio de detección no supervisada de anomalías de NDVI con Landsat en Hacienda Pozo de Piedra, Ecuador. Filtré 85 TIFF satelitales de fechas completas, construí referencias históricas por píxel, calibré umbrales de verdor bajo y cartografié zonas candidatas de inspección, además de comparar un método estacional separado de 55 meses.",
+  "summary": "Estudio de monitoreo agrícola con Landsat mediante detección estadística no supervisada de anomalías de NDVI, no un modelo de aprendizaje automático entrenado. Analicé 85 adquisiciones filtradas por nubes con medianas históricas por píxel, umbrales basados en cuantiles y agrupamiento de componentes conectados, y comparé un método estacional independiente de 55 meses.",
   "categories": [
     "geospatial",
     "data-science",
@@ -26,7 +26,9 @@
     "Landsat 5/7/8/9",
     "Collection 2 Level-2",
     "NDVI",
-    "Detección no supervisada de anomalías",
+    "Detección estadística de anomalías",
+    "Umbral por cuantiles",
+    "Etiquetado de componentes conectados",
     "GeoTIFF",
     "GeoJSON",
     "Raster QA"
@@ -171,8 +173,8 @@
   "topics": [],
   "methodology": {
     "eyebrow": "Metodología explicada",
-    "title": "Un detector de anomalías históricas de NDVI píxel por píxel",
-    "lead": "El método central fue detección estadística de anomalías no supervisada y basada en reglas; no fue clasificación CNN, XGBoost ni un modelo entrenado con etiquetas de enfermedades del cultivo. Preguntamos: ¿esta ubicación está menos verde de lo habitual una vez considerado el verdor de toda la finca en ese mismo día?",
+    "title": "Método: mediana histórica, umbrales por cuantiles y agrupamiento espacial",
+    "lead": "Se utilizó detección estadística no supervisada de anomalías, no un clasificador de aprendizaje automático entrenado ni un modelo predictivo de enfermedades del cultivo. Se aplicó una mediana histórica por píxel como referencia, un umbral calibrado en el percentil 5 de los residuos para detectar NDVI inusualmente bajo y etiquetado de componentes conectados para agrupar píxeles vecinos. No se utilizaron CNN, XGBoost, Isolation Forest ni etiquetas supervisadas de enfermedades.",
     "steps": [
       {
         "title": "Partir de imágenes Landsat reales y filtradas por nubes",
@@ -183,16 +185,16 @@
         "body": "Escalar los números digitales de reflectancia superficial de Landsat Collection 2 mediante DN × 0.0000275 − 0.2 y después calcular (NIR − Red)/(NIR + Red). Esto mide verdor espectral, no enfermedades ni rendimiento."
       },
       {
-        "title": "Estimar el patrón habitual de verdor de cada píxel",
+        "title": "Mediana histórica por píxel (referencia no paramétrica)",
         "body": "Primero, restar la mediana de NDVI de toda la finca en esa fecha a cada píxel. Para cada píxel, calcular la mediana de esos valores relativos a la finca de todas las fechas anteriores aceptadas. Las primeras 10 adquisiciones aportan la referencia histórica inicial."
       },
       {
-        "title": "Medir desviaciones inusuales y calibrar el umbral",
+        "title": "Umbral por cuantiles (percentil 5 de residuos)",
         "body": "Restar la referencia histórica del píxel al NDVI actual relativo a la finca. Con 24 fechas de calibración entre 2017–2023, fijar el percentil 5 en −0.1058286 NDVI. Aplicar ese mismo umbral a 31 fechas posteriores de 2024–2026."
       },
       {
-        "title": "Convertir los píxeles bajos en áreas de inspección",
-        "body": "Agrupar píxeles de residuo bajo que se tocan por un lado; se requieren al menos 4 celdas vecinas para una zona candidata de una fecha. Evaluar la recurrencia dentro de 32 días solo si existe otra fecha anterior apta. Si no hay imagen, la recurrencia es desconocida, no negativa."
+        "title": "Etiquetado de componentes conectados y regla de evidencia repetida",
+        "body": "Utilizar el etiquetado de componentes conectados de SciPy (scipy.ndimage.label con conectividad de 4 vecinos) para agrupar píxeles contiguos por debajo del umbral. Un grupo de al menos 4 píxeles se convierte en una zona candidata de inspección de una fecha. Buscar valores bajos repetidos dentro de 32 días solo si existe otra imagen anterior válida; sin imágenes comparables, la recurrencia es desconocida."
       }
     ],
     "formula_title": "El cálculo detrás de cada píxel naranja",
@@ -201,7 +203,7 @@
     "example_title": "Ejemplo real, desde la fuente al resultado: 24 de noviembre de 2026",
     "example": "El TIFF Landsat 9 LC09_L2SP_010062_20261124_02_T2.tif se comparó con las otras 84 adquisiciones anteriores aceptadas. Su mediana de NDVI para la finca fue 0.77319. Tras aplicar el umbral de −0.1058286 y el agrupamiento espacial, 27 celdas formaron una zona candidata de 2.43 ha. La imagen anterior válida de toda la finca fue 41 días antes; como la ventana de recurrencia era de 32 días, no se pudo evaluar la persistencia.",
     "comparison_title": "¿Y el modelo de 55 meses?",
-    "comparison": "Fue otro experimento: 55 TIFF mensuales de mediana de NDVI, una mediana histórica por píxel ponderada por estacionalidad de años anteriores y un umbral diferente (aproximadamente −0.1572). Marcó 4 zonas candidatas que suman 5.85 ha. Esas zonas no se superpusieron con la candidata más reciente de fecha despejada; los resultados no se validan mutuamente. En 21 meses reservados para prueba, el MAE estacional fue 0.0516 frente a 0.0514 de la referencia más sencilla por píxel sin ponderación.",
+    "comparison": "El segundo experimento tampoco fue un modelo de aprendizaje automático entrenado. Utilizó 55 TIFF mensuales de mediana de NDVI y una mediana histórica por píxel no paramétrica, ponderada por estacionalidad de años anteriores, con un umbral diferente de aproximadamente −0.1572. Marcó 4 áreas que suman 5.85 ha; no se superpusieron con la candidata más reciente de fecha despejada. En 21 meses reservados para prueba, el MAE estacional fue 0.0516 frente a 0.0514 de una mediana histórica por píxel sin ponderación.",
     "caution": "Interpretación: son prioridades para la inspección de campo, no daños confirmados del cultivo. Persisten limitaciones por nubes y errores de registro, el polígono histórico del predio, fechas faltantes y disminuciones uniformes en la finca; no se dispuso de etiquetas de enfermedades verificadas por agrónomos.",
     "resources": [
       {
