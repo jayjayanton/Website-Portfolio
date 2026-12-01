@@ -255,6 +255,41 @@ class Site:
         help_text = self.t("Expand a section to see methods, figures or detailed results. Select any figure to view it at full size.", "Despliega una sección para consultar métodos, figuras o resultados detallados. Selecciona una figura para verla a tamaño completo. Las figuras y capturas originales se acompañan de explicaciones en español.")
         return f'<p class="evidence-help">{help_text}</p>' + "".join(groups)
 
+    def method_panel(self, case: dict) -> str:
+        """Show a prominent, source-backed methodology walkthrough when supplied."""
+        method = case.get("methodology")
+        if not method:
+            return ""
+        steps = "".join(
+            f'<li><span class="method-step-index" aria-hidden="true">{i:02d}</span>'
+            f'<div><h3>{esc(step["title"])}</h3><p>{esc(step["body"])}</p></div></li>'
+            for i, step in enumerate(method["steps"], 1)
+        )
+        resources = " ".join(
+            link(item["label"], item["url"], "text-link", "../")
+            for item in method["resources"]
+        )
+        return (
+            '<section class="case-section method-explainer" id="methodology">'
+            f'<p class="eyebrow">{esc(method["eyebrow"])}</p>'
+            f'<h2>{esc(method["title"])}</h2>'
+            f'<p class="method-lead">{esc(method["lead"])}</p>'
+            f'<ol class="method-steps">{steps}</ol>'
+            '<div class="method-equations">'
+            f'<h3>{esc(method["formula_title"])}</h3>'
+            f'<pre><code>{esc(method["formula"])}</code></pre>'
+            f'<p>{esc(method["formula_note"])}</p></div>'
+            '<div class="method-interpretation">'
+            f'<h3>{esc(method["example_title"])}</h3>'
+            f'<p>{esc(method["example"])}</p>'
+            f'<h3>{esc(method["comparison_title"])}</h3>'
+            f'<p>{esc(method["comparison"])}</p>'
+            f'<p class="method-caution">{esc(method["caution"])}</p>'
+            '</div>'
+            f'<div class="method-resources">{resources}</div>'
+            '</section>'
+        )
+
     def case(self, slug: str) -> str:
         case = self.records[slug]
         primary_link = next((item for kind in ("live", "publication", "report", "code") for item in case["links"] if item["kind"] == kind), None)
@@ -264,7 +299,8 @@ class Site:
         approach = "".join(f'<article class="approach-step"><span aria-hidden="true">{i:02d}</span><div><h3>{esc(item["title"])}</h3><p>{esc(item["body"])}</p></div></article>' for i, item in enumerate(case["approach"], 1))
         limitations = f'<div class="scope-note"><h3>{self.t("Scope &amp; next steps", "Alcance y próximos pasos")}</h3><ul>' + "".join(f'<li>{esc(item)}</li>' for item in case["limitations"]) + "</ul></div>" if case["limitations"] else ""
         sources = f'<h3>{self.t("Sources &amp; further reading", "Fuentes y lecturas adicionales")}</h3><ul>' + "".join("<li>" + link(item["label"], item["url"]) + "</li>" for item in case["links"]) + "</ul>" if case["links"] else ""
-        body = self.template("case-study.html", category_label=esc(" · ".join(self.category(key) for key in case["categories"])), status_key=case["status_key"], status=esc(case["status"]), project_title=esc(case["title"]), summary=esc(case["summary"]), project_actions=actions, role=esc(case["role"]), context=esc(case["context"]), period_fact=period,
+        method_nav = f'<a href="#methodology">{self.t("Methodology explained", "Metodología explicada")}</a>' if case.get("methodology") else ""
+        body = self.template("case-study.html", method_nav=method_nav, method_panel=self.method_panel(case), category_label=esc(" · ".join(self.category(key) for key in case["categories"])), status_key=case["status_key"], status=esc(case["status"]), project_title=esc(case["title"]), summary=esc(case["summary"]), project_actions=actions, role=esc(case["role"]), context=esc(case["context"]), period_fact=period,
                       technologies="".join(f'<span>{esc(item)}</span>' for item in case["technologies"]),
                       cover=self.figure(case["image"], "../", True), problem=esc(case["problem"]), contribution=esc(case["contribution"]), approach=approach,
                       result_heading=self.t("What works now, and what comes next.", "Lo que ya funciona y lo que sigue.") if case["status_key"] == "development" else self.t("What the work delivered.", "Los resultados del trabajo."),

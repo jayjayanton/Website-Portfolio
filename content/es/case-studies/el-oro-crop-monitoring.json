@@ -1,7 +1,7 @@
 {
   "slug": "el-oro-crop-monitoring",
   "title": "Monitoreo de cultivos con Landsat en El Oro",
-  "summary": "Estudio de monitoreo Landsat trazable de Hacienda Pozo de Piedra, Ecuador: se utilizaron 85 archivos TIFF de fechas despejadas y un modelo separado de 55 composiciones mensuales para estudiar anomalías locales de NDVI, con controles de calidad, métodos reproducibles y límites explícitos para la interpretación agronómica.",
+  "summary": "Estudio de detección no supervisada de anomalías de NDVI con Landsat en Hacienda Pozo de Piedra, Ecuador. Filtré 85 TIFF satelitales de fechas completas, construí referencias históricas por píxel, calibré umbrales de verdor bajo y cartografié zonas candidatas de inspección, además de comparar un método estacional separado de 55 meses.",
   "categories": [
     "geospatial",
     "data-science",
@@ -26,6 +26,7 @@
     "Landsat 5/7/8/9",
     "Collection 2 Level-2",
     "NDVI",
+    "Detección no supervisada de anomalías",
     "GeoTIFF",
     "GeoJSON",
     "Raster QA"
@@ -167,5 +168,50 @@
     "nasa-water-resources",
     "land-use-dynamics"
   ],
-  "topics": []
+  "topics": [],
+  "methodology": {
+    "eyebrow": "Metodología explicada",
+    "title": "Un detector de anomalías históricas de NDVI píxel por píxel",
+    "lead": "El método central fue detección estadística de anomalías no supervisada y basada en reglas; no fue clasificación CNN, XGBoost ni un modelo entrenado con etiquetas de enfermedades del cultivo. Preguntamos: ¿esta ubicación está menos verde de lo habitual una vez considerado el verdor de toda la finca en ese mismo día?",
+    "steps": [
+      {
+        "title": "Partir de imágenes Landsat reales y filtradas por nubes",
+        "body": "Conservar 85 archivos TIFF de adquisiciones reales con cobertura total de la finca entre 2000–2026. Leer las bandas roja e infrarroja cercana, respetar sus máscaras QA y exigir datos válidos para las mismas 778 celdas de la finca en cada fecha aceptada. No se interpolan fechas faltantes."
+      },
+      {
+        "title": "Convertir la reflectancia en NDVI",
+        "body": "Escalar los números digitales de reflectancia superficial de Landsat Collection 2 mediante DN × 0.0000275 − 0.2 y después calcular (NIR − Red)/(NIR + Red). Esto mide verdor espectral, no enfermedades ni rendimiento."
+      },
+      {
+        "title": "Estimar el patrón habitual de verdor de cada píxel",
+        "body": "Primero, restar la mediana de NDVI de toda la finca en esa fecha a cada píxel. Para cada píxel, calcular la mediana de esos valores relativos a la finca de todas las fechas anteriores aceptadas. Las primeras 10 adquisiciones aportan la referencia histórica inicial."
+      },
+      {
+        "title": "Medir desviaciones inusuales y calibrar el umbral",
+        "body": "Restar la referencia histórica del píxel al NDVI actual relativo a la finca. Con 24 fechas de calibración entre 2017–2023, fijar el percentil 5 en −0.1058286 NDVI. Aplicar ese mismo umbral a 31 fechas posteriores de 2024–2026."
+      },
+      {
+        "title": "Convertir los píxeles bajos en áreas de inspección",
+        "body": "Agrupar píxeles de residuo bajo que se tocan por un lado; se requieren al menos 4 celdas vecinas para una zona candidata de una fecha. Evaluar la recurrencia dentro de 32 días solo si existe otra fecha anterior apta. Si no hay imagen, la recurrencia es desconocida, no negativa."
+      }
+    ],
+    "formula_title": "El cálculo detrás de cada píxel naranja",
+    "formula": "NDVI(t,p) = (NIR(t,p) - Red(t,p)) / (NIR(t,p) + Red(t,p))\nrelative(t,p) = NDVI(t,p) - median_NDVI_of_farm(t)\nhistorical(t,p) = median(relative(s,p) for earlier dates s < t)\nresidual(t,p) = relative(t,p) - historical(t,p)\ncandidate_pixel = residual(t,p) < -0.1058286",
+    "formula_note": "t = fecha de adquisición Landsat; p = píxel de la finca de 30 m. Un residuo negativo indica que el píxel está menos verde que su diferencia histórica frente al resto de la finca. El umbral es un corte calibrado en la cola inferior, no una probabilidad de enfermedad.",
+    "example_title": "Ejemplo real, desde la fuente al resultado: 24 de noviembre de 2026",
+    "example": "El TIFF Landsat 9 LC09_L2SP_010062_20261124_02_T2.tif se comparó con las otras 84 adquisiciones anteriores aceptadas. Su mediana de NDVI para la finca fue 0.77319. Tras aplicar el umbral de −0.1058286 y el agrupamiento espacial, 27 celdas formaron una zona candidata de 2.43 ha. La imagen anterior válida de toda la finca fue 41 días antes; como la ventana de recurrencia era de 32 días, no se pudo evaluar la persistencia.",
+    "comparison_title": "¿Y el modelo de 55 meses?",
+    "comparison": "Fue otro experimento: 55 TIFF mensuales de mediana de NDVI, una mediana histórica por píxel ponderada por estacionalidad de años anteriores y un umbral diferente (aproximadamente −0.1572). Marcó 4 zonas candidatas que suman 5.85 ha. Esas zonas no se superpusieron con la candidata más reciente de fecha despejada; los resultados no se validan mutuamente. En 21 meses reservados para prueba, el MAE estacional fue 0.0516 frente a 0.0514 de la referencia más sencilla por píxel sin ponderación.",
+    "caution": "Interpretación: son prioridades para la inspección de campo, no daños confirmados del cultivo. Persisten limitaciones por nubes y errores de registro, el polígono histórico del predio, fechas faltantes y disminuciones uniformes en la finca; no se dispuso de etiquetas de enfermedades verificadas por agrónomos.",
+    "resources": [
+      {
+        "label": "Metodología técnica detallada",
+        "url": "docs/el-oro-crop-monitoring-methodology.md"
+      },
+      {
+        "label": "Descargar el inventario completo de 152 TIFF",
+        "url": "assets/data/el-oro-input-tif-inventory.csv"
+      }
+    ]
+  }
 }

@@ -277,6 +277,21 @@ class BilingualPublishedSiteTests(unittest.TestCase):
                 for a, b in zip(original["links"], translated["links"]):
                     self.assertNotEqual(normalized(a["label"]), normalized(b["label"]), f"{slug}: untranslated source-link label")
 
+    def test_el_oro_case_explains_source_to_pixel_method_in_both_languages(self):
+        for language in ("en", "es"):
+            path = ("es/" if language == "es" else "") + "projects/el-oro-crop-monitoring.html"
+            page = self.pages[path]
+            section = page.one("section", id="methodology")
+            body = section.text()
+            for important in ("85", "778", "0.0000275", "0.1058286", "32", "27", "2.43", "55", "5.85"):
+                self.assertIn(important, body, f"{path}: missing methodology detail {important}")
+            self.assertEqual(len(section.one("ol", **{"class": "method-steps"}).select("li")), 5)
+            self.assertTrue(section.select("pre"), f"{path}: missing actual anomaly equations")
+            self.assertTrue(any(link.attrs.get("href", "").endswith("el-oro-input-tif-inventory.csv")
+                                for link in section.select("a")), f"{path}: missing TIFF provenance")
+            self.assertTrue(any(link.attrs.get("href") == "#methodology"
+                                for link in page.one("nav", **{"class": "case-index"}).select("a")))
+
     def test_every_spanish_case_renders_the_complete_translated_narrative(self):
         sections = {"problem": "problem", "contribution": "contribution", "outcome": "results", "learning": "progression"}
         for slug, record in self.records["es"].items():
