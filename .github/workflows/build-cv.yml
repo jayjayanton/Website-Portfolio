@@ -30,5 +30,16 @@ jobs:
           git add assets/Jay_Antonio_Oliver_CV.pdf assets/cv/*.pdf assets/cv/render-state.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish bilingual CV PDFs"
-            git push
+            # Another workflow may have committed rebuilt site pages since checkout.
+            # Rebase generated PDFs before each bounded push attempt.
+            for attempt in 1 2 3 4; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Main advanced during PDF publishing; retrying (${attempt}/4)." >&2
+            done
+            echo "Could not push regenerated CV PDFs after 4 attempts." >&2
+            exit 1
           fi
