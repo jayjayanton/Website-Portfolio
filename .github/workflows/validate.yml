@@ -25,7 +25,13 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Check generated pages
+      # The source-only commit can arrive before the publishing workflow writes
+      # rebuilt HTML. Validate a fresh, temporary build in this checkout instead.
+      # publish-site.yml commits the same generated pages to the Pages branch.
+      - name: Rebuild pages from canonical content
+        run: python3 tools/build.py
+
+      - name: Check deterministic generated pages
         run: python3 tools/build.py --check
 
       - name: Prepare and validate CV downloads
