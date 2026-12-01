@@ -255,6 +255,75 @@ class Site:
         help_text = self.t("Expand a section to see methods, figures or detailed results. Select any figure to view it at full size.", "Despliega una sección para consultar métodos, figuras o resultados detallados. Selecciona una figura para verla a tamaño completo. Las figuras y capturas originales se acompañan de explicaciones en español.")
         return f'<p class="evidence-help">{help_text}</p>' + "".join(groups)
 
+    def method_math_equations(self, method: dict) -> str:
+        """Render the documented five NDVI formulas as native, accessible MathML.
+
+        Unlike a code block, MathML typesets mathematical fractions, subscripts
+        and comparison operators in the browser without JavaScript or a CDN.
+        The source formula string is retained as an accessible textual equivalent.
+        """
+        lines = method["formula"].splitlines()
+        expected = (
+            "NDVI(t,p) = (NIR(t,p) - Red(t,p)) / (NIR(t,p) + Red(t,p))",
+            "relative(t,p) = NDVI(t,p) - median_NDVI_of_farm(t)",
+            "historical(t,p) = median(relative(s,p) for earlier dates s < t)",
+            "residual(t,p) = relative(t,p) - historical(t,p)",
+            "candidate_pixel = residual(t,p) < -0.1058286",
+        )
+        if tuple(lines) != expected:
+            raise ValueError("Update the MathML equation renderer alongside the source formulas")
+
+        def symbol(value: str, upright: bool = False) -> str:
+            style = ' mathvariant="normal"' if upright else ""
+            return f'<mi{style}>{esc(value)}</mi>'
+
+        def indexed(value: str, i: str, j: str | None = None, upright: bool = False) -> str:
+            subscript = symbol(i) if j is None else symbol(i) + "<mo>,</mo>" + symbol(j)
+            return f'<msub>{symbol(value, upright)}<mrow>{subscript}</mrow></msub>'
+
+        def parenthesized(content: str) -> str:
+            return f'<mrow><mo>(</mo>{content}<mo>)</mo></mrow>'
+
+        ndvi_tp = indexed("NDVI", "t", "p", upright=True)
+        nir_tp = indexed("NIR", "t", "p", upright=True)
+        red_tp = indexed("Red", "t", "p", upright=True)
+        rel_tp = indexed("R", "t", "p")
+        hist_tp = indexed("H", "t", "p")
+        resid_tp = indexed("E", "t", "p")
+        median_farm = (
+            '<munder><mi mathvariant="normal">median</mi>'
+            '<mrow><mi>q</mi><mo>∈</mo><mi>F</mi></mrow></munder>'
+        )
+        median_history = (
+            '<munder><mi mathvariant="normal">median</mi>'
+            '<mrow><mi>s</mi><mo>&lt;</mo><mi>t</mi></mrow></munder>'
+        )
+        equations = (
+            f'{ndvi_tp}<mo>=</mo><mfrac><mrow>{nir_tp}<mo>−</mo>{red_tp}</mrow>'
+            f'<mrow>{nir_tp}<mo>+</mo>{red_tp}</mrow></mfrac>',
+            f'{rel_tp}<mo>=</mo>{ndvi_tp}<mo>−</mo>'
+            f'{median_farm}{parenthesized(indexed("NDVI", "t", "q", upright=True))}',
+            f'{hist_tp}<mo>=</mo>{median_history}{parenthesized(indexed("R", "s", "p"))}',
+            f'{resid_tp}<mo>=</mo>{rel_tp}<mo>−</mo>{hist_tp}',
+            f'{resid_tp}<mo>&lt;</mo><mo>−</mo><mn>0.1058286</mn>',
+        )
+        names = (
+            self.t("NDVI from reflectance", "NDVI a partir de reflectancia"),
+            self.t("Relative farm greenness", "Verdor relativo a la finca"),
+            self.t("Historical pixel baseline", "Referencia histórica por píxel"),
+            self.t("Anomaly residual", "Residuo de anomalía"),
+            self.t("Low-pixel candidate threshold", "Umbral de píxel candidato"),
+        )
+        return '<div class="method-formula-list">' + "".join(
+            f'<div class="method-formula-card">'
+            f'<p class="method-formula-label">{i:02d} · {esc(name)}</p>'
+            f'<div class="method-math-scroll" role="group" aria-label="{esc(name)}">'
+            f'<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" '
+            f'aria-label="{esc(lines[i - 1])}"><mrow>{equations[i - 1]}</mrow></math>'
+            '</div></div>'
+            for i, name in enumerate(names, 1)
+        ) + '</div>'
+
     def method_panel(self, case: dict) -> str:
         """Show a prominent, source-backed methodology walkthrough when supplied."""
         method = case.get("methodology")
@@ -277,7 +346,7 @@ class Site:
             f'<ol class="method-steps">{steps}</ol>'
             '<div class="method-equations">'
             f'<h3>{esc(method["formula_title"])}</h3>'
-            f'<pre><code>{esc(method["formula"])}</code></pre>'
+            f'{self.method_math_equations(method)}'
             f'<p>{esc(method["formula_note"])}</p></div>'
             '<div class="method-interpretation">'
             f'<h3>{esc(method["example_title"])}</h3>'
