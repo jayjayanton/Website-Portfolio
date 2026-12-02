@@ -6,7 +6,7 @@
   ],
   "status_key": "delivered",
   "title": "Socio Bosque — MSc impact evaluation",
-  "summary": "A 2018 University of York dissertation evaluating whether Ecuador’s payments for ecosystem services (PES) scheme reduced deforestation between 2008 and 2014. Applied quasi-experimental matching and econometric analysis in Stata 15.1, using 15927 initial landholding observations and a matched sample of 3008.",
+  "summary": "A 2018 University of York dissertation evaluating whether Ecuador’s payments for ecosystem services (PES) scheme reduced deforestation between 2008 and 2014. Applied propensity score matching (PSM) and econometric analysis in Stata 15.1, using 15927 initial landholding observations and a matched sample of 3008.",
   "status": "Completed academic research",
   "role": "MSc dissertation researcher · Environmental economics and quantitative impact evaluation",
   "context": "University of York · MSc Environmental Economics and Environmental Management · Ecuador",
@@ -22,7 +22,7 @@
     "Applied environmental economics",
     "Payments for ecosystem services (PES)",
     "Quasi-experimental impact evaluation",
-    "Covariate matching",
+    "Propensity score matching (PSM)",
     "ATE / ATT",
     "OLS regression",
     "Hypothesis testing",
@@ -36,8 +36,8 @@
       "body": "Distinguish landholdings participating in Socio Bosque from nonparticipants and assess deforestation changes between 2008 and 2014. Consider baseline deforestation, terrain, biodiversity and socioeconomic prioritization variables."
     },
     {
-      "title": "Match comparable observations",
-      "body": "Use matching as a preprocessing step to reduce observed selection bias in nonrandom enrollment, reducing the initial 15927 observations to a matched analytical sample of 3008. Compare covariate distributions before and after matching."
+      "title": "Propensity score matching",
+      "body": "Use propensity score matching (PSM) as a preprocessing step to reduce observed selection bias in nonrandom enrollment, reducing the initial 15927 observations to a matched analytical sample of 3008. Compare covariate distributions before and after matching."
     },
     {
       "title": "Test differences and estimate treatment effects",
@@ -56,7 +56,7 @@
   "learning": "Evaluating conservation finance instruments requires credible counterfactual reasoning and cautious interpretation. Matching and econometric analysis strengthen the comparison, but cannot eliminate unmeasured confounding. This work supports applied environmental economics and programme impact evaluation, not financial auditing or a completed cost-benefit analysis.",
   "limitations": [
     "Nonrandom programme participation means residual selection bias and unobserved confounding may remain.",
-    "The dissertation documents matching, but the specific algorithm and tuning settings have not been verified from the original Stata code; no propensity-score or nearest-neighbor claim is made.",
+    "The author confirms propensity score matching (PSM). The original Stata code, propensity model specification, matching rule, caliper, replacement and weighting settings have not been recovered; the exact implementation cannot yet be reproduced.",
     "Missing or inconsistent carbon and road data, and collinearity, constrained the final regression specification.",
     "Results are reproduced from the 2018 dissertation; the original data and code have not been rerun."
   ],
