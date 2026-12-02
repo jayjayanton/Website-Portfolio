@@ -92,11 +92,22 @@
     },
     {
       "title": "Dissertation editions",
-      "body": "Version history: original MSc dissertation submitted 4 September 2018; full retrospective editorial revision prepared December 2026 to improve methodological transparency and interpretation. The revision preserves historical estimates, explains propensity score matching, corrects inconsistencies between the prose and tables, and documents limitations. No original data or Stata models were rerun; it is not a university resubmission, reassessment or peer-reviewed publication. Full document downloads have not yet been hosted.",
+      "body": "Version history: original MSc dissertation submitted 4 September 2018; full retrospective editorial revision prepared December 2026 to improve methodological transparency and interpretation. The revision preserves historical estimates, explains propensity score matching, corrects inconsistencies between the prose and tables, and documents limitations. No original data or Stata models were rerun; it is not a university resubmission, reassessment or peer-reviewed publication. The public 2018 copy preserves the original content except for removal of the examination number; the 2026 revision is available as a complete document. Both PDFs are available below.",
       "images": []
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "kind": "report",
+      "label": "2026 revised dissertation (PDF)",
+      "url": "https://jayjayanton.github.io/Website-Portfolio/assets/documents/Socio_Bosque_Dissertation_2026_Full_Revision.pdf"
+    },
+    {
+      "kind": "report",
+      "label": "2018 original dissertation — public copy (PDF)",
+      "url": "https://jayjayanton.github.io/Website-Portfolio/assets/documents/Socio_Bosque_Dissertation_2018_Public_Copy.pdf"
+    }
+  ],
   "related": [
     "colombia-deforestation",
     "land-use-dynamics",

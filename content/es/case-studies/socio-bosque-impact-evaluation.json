@@ -92,11 +92,22 @@
     },
     {
       "title": "Versiones de la tesis",
-      "body": "Historial de versiones: tesis original presentada el 4 de septiembre de 2018; revisión editorial retrospectiva integral preparada en diciembre de 2026 para mejorar la transparencia metodológica y la interpretación. Conserva las estimaciones históricas, explica el emparejamiento por puntaje de propensión, corrige inconsistencias entre el texto y las tablas y documenta las limitaciones. No se volvieron a ejecutar los datos ni los modelos de Stata; no constituye una nueva entrega, reevaluación universitaria ni publicación arbitrada. Los documentos completos aún no están alojados para descarga.",
+      "body": "Historial de versiones: tesis original presentada el 4 de septiembre de 2018; revisión editorial retrospectiva integral preparada en diciembre de 2026 para mejorar la transparencia metodológica y la interpretación. Conserva las estimaciones históricas, explica el emparejamiento por puntaje de propensión, corrige inconsistencias entre el texto y las tablas y documenta las limitaciones. No se volvieron a ejecutar los datos ni los modelos de Stata; no constituye una nueva entrega, reevaluación universitaria ni publicación arbitrada. La copia pública de 2018 conserva el contenido original, salvo la supresión del número de examen; la revisión de 2026 está disponible como documento completo. Ambos PDF están disponibles a continuación.",
       "images": []
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "kind": "report",
+      "label": "Tesis revisada de 2026 (PDF)",
+      "url": "https://jayjayanton.github.io/Website-Portfolio/assets/documents/Socio_Bosque_Dissertation_2026_Full_Revision.pdf"
+    },
+    {
+      "kind": "report",
+      "label": "Tesis original de 2018 — copia pública (PDF)",
+      "url": "https://jayjayanton.github.io/Website-Portfolio/assets/documents/Socio_Bosque_Dissertation_2018_Public_Copy.pdf"
+    }
+  ],
   "related": [
     "colombia-deforestation",
     "land-use-dynamics",
