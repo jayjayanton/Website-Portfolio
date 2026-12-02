@@ -89,6 +89,11 @@
           ]
         ]
       }
+    },
+    {
+      "title": "Dissertation editions",
+      "body": "Version history: original MSc dissertation submitted 4 September 2018; full retrospective editorial revision prepared December 2026 to improve methodological transparency and interpretation. The revision preserves historical estimates, explains propensity score matching, corrects inconsistencies between the prose and tables, and documents limitations. No original data or Stata models were rerun; it is not a university resubmission, reassessment or peer-reviewed publication. Full document downloads have not yet been hosted.",
+      "images": []
     }
   ],
   "links": [],
