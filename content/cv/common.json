@@ -14,7 +14,7 @@
     "quito": {"name": "Quito Urban Expansion", "role": {"en": "Independent research in progress", "es": "Investigación independiente en desarrollo"}, "url": "https://jayjayanton.github.io/Website-Portfolio/projects/quito-urban-expansion.html"},
     "expense": {"name": "Expense Analyzer", "role": {"en": "Application developer", "es": "Desarrollador de la aplicación"}, "url": "https://jayjayanton.github.io/Expense-Analyzer/"},
     "freelance": {"name": "Freelance Web Development", "name_es": "Desarrollo Web Independiente", "role": {"en": "Combat-sports client application · Jun 2026–Present", "es": "Aplicación para cliente de deportes de combate · jun. 2026–actualidad"}},
-    "meridian": {"name": "Meridian Insights", "role": {"en": "Website designer & frontend developer", "es": "Diseñador del sitio y desarrollador frontend"}, "url": "https://jayjayanton.github.io/Meridian-Insights/"}
+    "andes-applied-research": {"name": "Andes Applied Research", "role": {"en": "Website designer & frontend developer", "es": "Diseñador del sitio y desarrollador frontend"}, "url": "https://jayjayanton.github.io/Andes-Applied-Research/"}
   },
   "education": [
     {"institution": "University of York", "year": "2018", "degree": {"en": "MSc, Environmental Economics and Environmental Management", "es": "MSc en Economía Ambiental y Gestión Ambiental"}},
