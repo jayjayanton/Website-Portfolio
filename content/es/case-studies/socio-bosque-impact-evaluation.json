@@ -1,0 +1,100 @@
+{
+  "slug": "socio-bosque-impact-evaluation",
+  "categories": [
+    "data-science",
+    "geospatial"
+  ],
+  "status_key": "delivered",
+  "title": "Socio Bosque — evaluación de impacto de maestría",
+  "summary": "Tesis de 2018 de la University of York que evaluó si el programa ecuatoriano de pagos por servicios ecosistémicos (PSE) redujo la deforestación entre 2008 y 2014. Apliqué emparejamiento cuasiexperimental y análisis econométrico en Stata 15.1, con 15927 observaciones iniciales de predios y una muestra emparejada de 3008.",
+  "status": "Investigación académica concluida",
+  "role": "Investigador de tesis de maestría · Economía ambiental y evaluación cuantitativa de impacto",
+  "context": "University of York · MSc en Economía Ambiental y Gestión Ambiental · Ecuador",
+  "period": "Resultados de 2008–2014; tesis presentada en 2018",
+  "image": {
+    "src": "images/socio-bosque-impact-estimates.svg",
+    "kind": "workflow-diagram",
+    "alt": "Gráfico resumen de la muestra emparejada de Socio Bosque y las estimaciones ATE, ATT y MCO en hectáreas.",
+    "caption": "Nuevo gráfico explicativo basado en las tablas 10 y 11 de la tesis; las estimaciones no son totales nacionales."
+  },
+  "technologies": [
+    "Stata 15.1",
+    "Economía ambiental aplicada",
+    "Pagos por servicios ecosistémicos (PSE)",
+    "Evaluación cuasiexperimental de impacto",
+    "Emparejamiento de covariables",
+    "ATE / ATT",
+    "Regresión MCO",
+    "Pruebas de hipótesis",
+    "Diagnósticos de regresión"
+  ],
+  "problem": "La participación en el Proyecto Socio Bosque no se asignó de forma aleatoria. Una comparación simple entre predios inscritos y no inscritos podría confundir la intervención con diferencias geográficas, ambientales y socioeconómicas. La tesis investigó si el mecanismo de incentivos redujo la deforestación y qué otros factores se asociaron con los cambios observados.",
+  "contribution": "Realicé la tesis de maestría Impact Evaluation of Proyecto Socio Bosque (PSB) on Deforestation in Ecuador Between 2008 and 2014. Analicé una base de datos previamente compilada a escala nacional (sin Galápagos), comparé predios tratados y no tratados, apliqué emparejamiento y modelos estadísticos en Stata e interpreté la efectividad de conservación y las limitaciones metodológicas.",
+  "approach": [
+    {
+      "title": "Definir el tratamiento y el resultado",
+      "body": "Distinguir los predios que participaron en Socio Bosque de los no participantes y evaluar cambios de deforestación entre 2008 y 2014. Considerar la deforestación inicial, el relieve y las variables de priorización de biodiversidad y socioeconómicas."
+    },
+    {
+      "title": "Emparejar observaciones comparables",
+      "body": "Utilizar el emparejamiento como preprocesamiento para reducir el sesgo de selección observado en la participación no aleatoria, pasando de 15927 observaciones iniciales a una muestra analítica emparejada de 3008. Comparar las distribuciones de covariables antes y después del emparejamiento."
+    },
+    {
+      "title": "Contrastar diferencias y estimar efectos",
+      "body": "Aplicar pruebas t, U de Mann–Whitney y chi cuadrado, además de regresiones univariadas. Estimar el efecto promedio del tratamiento (ATE) y el efecto promedio sobre los tratados (ATT) mediante el estimador de emparejamiento."
+    },
+    {
+      "title": "Ajustar por covariables observadas",
+      "body": "Ajustar un modelo multivariado de mínimos cuadrados ordinarios (MCO) con errores estándar robustos y covariables seleccionadas; examinar residuos, heterocedasticidad y correlaciones. Realizar el análisis estadístico en Stata 15.1."
+    },
+    {
+      "title": "Interpretar la efectividad de la intervención",
+      "body": "Comparar estimaciones y examinar limitaciones por valores faltantes, desequilibrios persistentes y participación no aleatoria. Diferenciar la deforestación evitada estimada de un total nacional o un resultado formal de costo-beneficio."
+    }
+  ],
+  "outcome": "La tesis reportó una reducción estimada moderada de la deforestación. En la muestra emparejada de 3008 observaciones, la tabla 10 reporta un ATE de −25.5 ha y ATT de −46.326 ha; la tabla 11 reporta un coeficiente ajustado del programa por MCO de −29.058 ha. Son diferencias históricas estimadas, no hectáreas totales conservadas a nivel nacional. Los resultados indican que otros factores también influyeron en la deforestación.",
+  "learning": "Evaluar instrumentos de financiamiento para la conservación exige razonamiento contrafactual creíble e interpretación prudente. El emparejamiento y el análisis econométrico fortalecen la comparación, pero no eliminan factores de confusión no medidos. El trabajo respalda la economía ambiental aplicada y la evaluación de impacto de programas, no una auditoría financiera ni un análisis costo-beneficio completo.",
+  "limitations": [
+    "La participación no aleatoria puede generar sesgo de selección residual y confusión por factores no observados.",
+    "La tesis documenta el emparejamiento, pero no se verificaron el algoritmo específico ni sus parámetros a partir del código original de Stata; no se afirma que se usaran puntajes de propensión ni vecinos más cercanos.",
+    "Datos faltantes o inconsistentes de carbono y carreteras, así como la colinealidad, limitaron la especificación final de regresión.",
+    "Resultados reproducidos de la tesis de 2018; no se han vuelto a ejecutar los datos y el código originales."
+  ],
+  "evidence": [
+    {
+      "title": "Resultados reportados — tablas 10 y 11",
+      "body": "Estimaciones históricas y errores estándar de la tesis de maestría, con 3008 observaciones emparejadas. Los valores negativos indican menor deforestación en la medida de resultado reportada.",
+      "images": [],
+      "table": {
+        "headers": [
+          "Estimador",
+          "Estimación (ha)",
+          "EE reportado"
+        ],
+        "rows": [
+          [
+            "ATE",
+            "−25.5",
+            "10.429"
+          ],
+          [
+            "ATT",
+            "−46.326",
+            "16.948"
+          ],
+          [
+            "Coeficiente del programa por MCO",
+            "−29.058",
+            "12.486"
+          ]
+        ]
+      }
+    }
+  ],
+  "links": [],
+  "related": [
+    "colombia-deforestation",
+    "land-use-dynamics",
+    "meridian-insights"
+  ]
+}

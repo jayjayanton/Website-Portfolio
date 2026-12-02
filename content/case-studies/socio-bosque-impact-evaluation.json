@@ -1,0 +1,100 @@
+{
+  "slug": "socio-bosque-impact-evaluation",
+  "categories": [
+    "data-science",
+    "geospatial"
+  ],
+  "status_key": "delivered",
+  "title": "Socio Bosque — MSc impact evaluation",
+  "summary": "A 2018 University of York dissertation evaluating whether Ecuador’s payments for ecosystem services (PES) scheme reduced deforestation between 2008 and 2014. Applied quasi-experimental matching and econometric analysis in Stata 15.1, using 15927 initial landholding observations and a matched sample of 3008.",
+  "status": "Completed academic research",
+  "role": "MSc dissertation researcher · Environmental economics and quantitative impact evaluation",
+  "context": "University of York · MSc Environmental Economics and Environmental Management · Ecuador",
+  "period": "2008–2014 outcomes; dissertation submitted in 2018",
+  "image": {
+    "src": "images/socio-bosque-impact-estimates.svg",
+    "kind": "workflow-diagram",
+    "alt": "Summary graphic of the Socio Bosque matched sample and reported ATE, ATT and OLS estimates in hectares.",
+    "caption": "New explanatory graphic based on dissertation Tables 10 and 11; estimates are not national totals."
+  },
+  "technologies": [
+    "Stata 15.1",
+    "Applied environmental economics",
+    "Payments for ecosystem services (PES)",
+    "Quasi-experimental impact evaluation",
+    "Covariate matching",
+    "ATE / ATT",
+    "OLS regression",
+    "Hypothesis testing",
+    "Regression diagnostics"
+  ],
+  "problem": "Participation in Proyecto Socio Bosque was not randomly assigned. A simple comparison of enrolled and non-enrolled landholdings could confound the intervention with geographic, environmental and socioeconomic differences. The dissertation asked whether the incentive scheme reduced deforestation and what other factors were associated with observed changes.",
+  "contribution": "I completed the MSc dissertation Impact Evaluation of Proyecto Socio Bosque (PSB) on Deforestation in Ecuador Between 2008 and 2014. I analyzed a previously assembled national-scale dataset (excluding the Galápagos), compared treated and untreated landholdings, implemented matching and statistical models in Stata, and interpreted conservation effectiveness and methodological limitations.",
+  "approach": [
+    {
+      "title": "Define treatment and outcome",
+      "body": "Distinguish landholdings participating in Socio Bosque from nonparticipants and assess deforestation changes between 2008 and 2014. Consider baseline deforestation, terrain, biodiversity and socioeconomic prioritization variables."
+    },
+    {
+      "title": "Match comparable observations",
+      "body": "Use matching as a preprocessing step to reduce observed selection bias in nonrandom enrollment, reducing the initial 15927 observations to a matched analytical sample of 3008. Compare covariate distributions before and after matching."
+    },
+    {
+      "title": "Test differences and estimate treatment effects",
+      "body": "Apply t-tests, Mann–Whitney U and chi-square tests, plus univariate regressions. Estimate the average treatment effect (ATE) and average treatment effect on the treated (ATT) using the matching estimator."
+    },
+    {
+      "title": "Adjust for observed covariates",
+      "body": "Fit a multivariate ordinary least squares (OLS) model with robust standard errors and selected covariates; assess residuals, heteroscedasticity and correlations. Conduct the statistical analysis in Stata 15.1."
+    },
+    {
+      "title": "Interpret the intervention’s effectiveness",
+      "body": "Compare effect estimates and examine limitations from missing values, remaining imbalances and nonrandom participation. Distinguish estimated avoided deforestation from a national aggregate or formal cost-benefit result."
+    }
+  ],
+  "outcome": "The dissertation reported a modest estimated reduction in deforestation. In the matched sample of 3008 observations, Table 10 reports an ATE of −25.5 ha and ATT of −46.326 ha; Table 11 reports an adjusted OLS programme coefficient of −29.058 ha. These are historical estimated differences, not aggregated national hectares saved. The findings indicate that additional factors also influenced deforestation.",
+  "learning": "Evaluating conservation finance instruments requires credible counterfactual reasoning and cautious interpretation. Matching and econometric analysis strengthen the comparison, but cannot eliminate unmeasured confounding. This work supports applied environmental economics and programme impact evaluation, not financial auditing or a completed cost-benefit analysis.",
+  "limitations": [
+    "Nonrandom programme participation means residual selection bias and unobserved confounding may remain.",
+    "The dissertation documents matching, but the specific algorithm and tuning settings have not been verified from the original Stata code; no propensity-score or nearest-neighbor claim is made.",
+    "Missing or inconsistent carbon and road data, and collinearity, constrained the final regression specification.",
+    "Results are reproduced from the 2018 dissertation; the original data and code have not been rerun."
+  ],
+  "evidence": [
+    {
+      "title": "Reported results — Tables 10 and 11",
+      "body": "Historical estimates and standard errors from the MSc dissertation, using 3008 matched observations. Negative estimates indicate lower deforestation in the reported outcome measure.",
+      "images": [],
+      "table": {
+        "headers": [
+          "Estimator",
+          "Estimate (ha)",
+          "Reported SE"
+        ],
+        "rows": [
+          [
+            "ATE",
+            "−25.5",
+            "10.429"
+          ],
+          [
+            "ATT",
+            "−46.326",
+            "16.948"
+          ],
+          [
+            "OLS programme coefficient",
+            "−29.058",
+            "12.486"
+          ]
+        ]
+      }
+    }
+  ],
+  "links": [],
+  "related": [
+    "colombia-deforestation",
+    "land-use-dynamics",
+    "meridian-insights"
+  ]
+}

@@ -382,6 +382,7 @@ class Site:
             ("Data science", "Python, pandas, NumPy, scikit-learn, XGBoost, model evaluation and SHAP.", "orphaned-wells", "See the modeling workflow"),
             ("Geospatial analysis", "ArcGIS Pro, QGIS, raster and vector processing, satellite imagery, spatial joins and coordinate transformations.", "land-use-dynamics", "See the published basemaps"),
             ("Data engineering", "Python processing, SQL, REST APIs, fixed-width extraction, validation and repeatable exports.", "texas-rrc-wellbore", "See the wellbore pipeline"),
+            ("Environmental economics & impact evaluation", "Stata (academic research), quasi-experimental design, covariate matching, econometrics, ATE/ATT, hypothesis testing and OLS regression.", "socio-bosque-impact-evaluation", "Explore the MSc dissertation"),
             ("Application development", "React, FastAPI, Leaflet, API integration, document geometry and web deployment.", "predio-ai", "See the independent product"),
         ]
         if self.language == "es":
@@ -389,6 +390,7 @@ class Site:
                 ("Ciencia de datos", "Python, pandas, NumPy, scikit-learn, XGBoost, evaluación de modelos y SHAP.", "orphaned-wells", "Ver el proceso de modelación"),
                 ("Análisis geoespacial", "ArcGIS Pro, QGIS, procesamiento ráster y vectorial, imágenes satelitales, uniones espaciales y transformaciones de coordenadas.", "land-use-dynamics", "Ver los mapas base publicados"),
                 ("Ingeniería de datos", "Procesamiento con Python, SQL, APIs REST, extracción de archivos de ancho fijo, validación y exportaciones reproducibles.", "texas-rrc-wellbore", "Ver el procesamiento de registros de pozos"),
+                ("Economía ambiental y evaluación de impacto", "Stata (investigación académica), diseño cuasiexperimental, emparejamiento de covariables, econometría, ATE/ATT, pruebas de hipótesis y regresión MCO.", "socio-bosque-impact-evaluation", "Explorar la tesis de maestría"),
                 ("Desarrollo de aplicaciones", "React, FastAPI, Leaflet, integración de APIs, geometría de documentos y publicación web.", "predio-ai", "Ver el producto independiente"),
             ]
         tools = '<div class="tool-grid">' + "".join(f'<article class="tool-group"><h3>{esc(title)}</h3><p>{esc(body)}</p>{link(label, f"projects/{slug}.html")}</article>' for title, body, slug, label in groups) + "</div>"

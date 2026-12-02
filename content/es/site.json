@@ -11,11 +11,12 @@
   "github": "https://github.com/jayjayanton",
   "cv": "cv.html",
   "featured": [
+    "socio-bosque-impact-evaluation",
     "el-oro-crop-monitoring",
-    "predio-ai",
-    "land-use-dynamics"
+    "predio-ai"
   ],
   "project_order": [
+    "socio-bosque-impact-evaluation",
     "el-oro-crop-monitoring",
     "predio-ai",
     "land-use-dynamics",
