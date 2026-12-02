@@ -1,7 +1,7 @@
 {
-  "slug": "meridian-insights",
-  "title": "Meridian Insights",
-  "summary": "I designed and developed the bilingual website for Meridian Insights. It connects international program evaluation, analytics, and digital development to examples of the team’s work, including the PredioAI and ObraMétrica applications.",
+  "slug": "andes-applied-research",
+  "title": "Andes Applied Research",
+  "summary": "I designed and developed the bilingual website for Andes Applied Research. It connects international program evaluation, analytics, and digital development to examples of the team’s work, including the PredioAI and ObraMétrica applications.",
   "categories": [
     "web"
   ],
@@ -11,8 +11,8 @@
   "context": "A consulting website bringing together Clemencia Vela’s international environmental evaluation experience and Jay Oliver’s data science, geospatial research and software work.",
   "period": "2026",
   "image": {
-    "src": "images/meridian-insights.png",
-    "alt": "Meridian Insights wordmark with a mountain-shaped M",
+    "src": "images/andes-applied-research.png",
+    "alt": "Andes Applied Research wordmark beside two Andean peaks",
     "caption": "The identity used across the evaluation, analytics and digital development consultancy.",
     "kind": "site-asset"
   },
@@ -59,12 +59,12 @@
   ],
   "evidence": [
     {
-      "title": "The Meridian Insights identity",
-      "body": "Two angular peaks form an M inspired by the Andes. A light version appears in the footer and the social sharing preview.",
+      "title": "The Andes Applied Research identity",
+      "body": "Two angular peaks represent the Andes. A light version appears in the footer and the social sharing preview.",
       "images": [
         {
-          "src": "images/meridian-insights.png",
-          "alt": "Meridian Insights wordmark with a mountain-shaped M",
+          "src": "images/andes-applied-research.png",
+          "alt": "Andes Applied Research wordmark beside two Andean peaks",
           "caption": "The identity used across the evaluation, analytics and digital development consultancy.",
           "kind": "site-asset"
         }
@@ -106,13 +106,13 @@
   ],
   "links": [
     {
-      "label": "Explore Meridian Insights",
-      "url": "https://jayjayanton.github.io/Meridian-Insights/",
+      "label": "Explore Andes Applied Research",
+      "url": "https://jayjayanton.github.io/Andes-Applied-Research/",
       "kind": "live"
     },
     {
       "label": "Explore the website repository",
-      "url": "https://github.com/jayjayanton/Meridian-Insights",
+      "url": "https://github.com/jayjayanton/Andes-Applied-Research",
       "kind": "code"
     }
   ],

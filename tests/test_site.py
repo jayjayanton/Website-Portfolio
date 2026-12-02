@@ -36,7 +36,7 @@ CANONICAL_PROJECTS = {
     "raaz-borg",
     "texas-rrc-wellbore",
     "traffic-camera-pipeline",
-    "meridian-insights",
+    "andes-applied-research",
 }
 CORE_PAGES = {"index.html", "projects.html", "research.html", "about.html", "contact.html", "cv.html"}
 
@@ -91,9 +91,9 @@ class PublishedSiteTests(unittest.TestCase):
         published_text = read_document(ROOT / "projects" / "predio-ai.html").body_text
         self.assertRegex(published_text.casefold(), r"\bsole\s+developer\b")
 
-    def test_meridian_stays_in_web_category(self) -> None:
-        self.assertIn("meridian-insights", self.records)
-        self.assertEqual(set(self.records["meridian-insights"].get("categories", [])), {"web"})
+    def test_andes_applied_research_stays_in_web_category(self) -> None:
+        self.assertIn("andes-applied-research", self.records)
+        self.assertEqual(set(self.records["andes-applied-research"].get("categories", [])), {"web"})
 
     def test_quito_research_is_labeled_as_development(self) -> None:
         self.assertIn("quito-urban-expansion", self.records)

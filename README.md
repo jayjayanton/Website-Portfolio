@@ -63,7 +63,7 @@ See [Design and content maintenance](docs/design-and-content.md) for the content
 
 Published research, delivered work and projects in development are labeled separately. Original research figures, application screenshots and conceptual illustrations carry captions that explain what they show. Historical metrics retain their dataset, sample and model context; team findings are not presented as individual results.
 
-Computer vision extensions for PredioAI and Quito urban expansion models remain described as planned work. The Meridian Insights website case study stays in the web category. PredioAI is attributed to Jay Oliver as its creator and sole developer, and its links point to the public application. Private implementations are not linked as public source code.
+Computer vision extensions for PredioAI and Quito urban expansion models remain described as planned work. The Andes Applied Research website case study stays in the web category. PredioAI is attributed to Jay Oliver as its creator and sole developer, and its links point to the public application. Private implementations are not linked as public source code.
 
 ## Publications
 

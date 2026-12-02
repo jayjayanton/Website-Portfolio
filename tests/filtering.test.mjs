@@ -30,7 +30,7 @@ const records = [
     technologies: ['OpenCV', 'FFmpeg'],
   },
   {
-    slug: 'meridian-insights', title: 'Meridian Insights', summary: 'A bilingual consulting website.',
+    slug: 'andes-applied-research', title: 'Andes Applied Research', summary: 'A bilingual consulting website.',
     categories: ['web'], topics: [], status_key: 'published',
     role: 'Frontend developer', context: 'Environmental evaluation',
     technologies: ['HTML', 'CSS', 'JavaScript'], category_labels: ['Website design'],
@@ -62,7 +62,7 @@ test('capability filtering includes declared topics without inferring capabiliti
   assert.deepEqual(slugs(filterProjects(records, { q: 'computer vision' })), [
     'quito-urban-expansion', 'traffic-camera-pipeline',
   ]);
-  assert.deepEqual(slugs(filterProjects(records, { category: 'web' })), ['predio-ai', 'meridian-insights']);
+  assert.deepEqual(slugs(filterProjects(records, { category: 'web' })), ['predio-ai', 'andes-applied-research']);
 });
 
 test('query, capability and work stage apply together', () => {
@@ -76,7 +76,7 @@ test('query, capability and work stage apply together', () => {
 });
 
 test('optional display labels are searchable', () => {
-  assert.deepEqual(slugs(filterProjects(records, { q: 'website design' })), ['meridian-insights']);
+  assert.deepEqual(slugs(filterProjects(records, { q: 'website design' })), ['andes-applied-research']);
   assert.deepEqual(slugs(filterProjects(records, { q: 'data science' })), ['quito-urban-expansion']);
 });
 
@@ -98,7 +98,7 @@ test('the same English or Spanish query matches both localized records through a
 
 test('search aliases never change declared capabilities or delivery stage', () => {
   const projects = [{ ...records[3], search_aliases: ['Computer vision and data science research'] }];
-  assert.deepEqual(slugs(filterProjects(projects, { q: 'computer vision' })), ['meridian-insights']);
+  assert.deepEqual(slugs(filterProjects(projects, { q: 'computer vision' })), ['andes-applied-research']);
   assert.deepEqual(filterProjects(projects, { q: 'computer vision', category: 'vision' }), []);
   assert.deepEqual(filterProjects(projects, { q: 'research', stage: 'development' }), []);
 });

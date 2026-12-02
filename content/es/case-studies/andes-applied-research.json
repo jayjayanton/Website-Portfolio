@@ -1,7 +1,7 @@
 {
-  "slug": "meridian-insights",
-  "title": "Meridian Insights",
-  "summary": "Diseñé y desarrollé el sitio bilingüe de Meridian Insights. Reúne la evaluación internacional de programas, la analítica y el desarrollo digital. Cada servicio enlaza a ejemplos de la trayectoria del equipo, incluidas las aplicaciones PredioAI y ObraMétrica.",
+  "slug": "andes-applied-research",
+  "title": "Andes Applied Research",
+  "summary": "Diseñé y desarrollé el sitio bilingüe de Andes Applied Research. Reúne la evaluación internacional de programas, la analítica y el desarrollo digital. Cada servicio enlaza a ejemplos de la trayectoria del equipo, incluidas las aplicaciones PredioAI y ObraMétrica.",
   "categories": [
     "web"
   ],
@@ -11,8 +11,8 @@
   "context": "Sitio de consultoría que reúne la experiencia internacional de Clemencia Vela en evaluación ambiental y el trabajo de Jay Oliver en ciencia de datos, investigación geoespacial y software.",
   "period": "2026",
   "image": {
-    "src": "images/meridian-insights.png",
-    "alt": "Logotipo de Meridian Insights con una M en forma de cordillera",
+    "src": "images/andes-applied-research.png",
+    "alt": "Logotipo de Andes Applied Research junto a dos cumbres andinas",
     "caption": "Identidad visual de la consultora de evaluación, analítica y desarrollo digital.",
     "kind": "site-asset"
   },
@@ -59,12 +59,12 @@
   ],
   "evidence": [
     {
-      "title": "La identidad de Meridian Insights",
-      "body": "Dos cumbres forman una M inspirada en los Andes. La versión clara se utiliza en el pie de página y en la vista previa para redes.",
+      "title": "La identidad de Andes Applied Research",
+      "body": "Dos cumbres angulares representan los Andes. La versión clara se utiliza en el pie de página y en la vista previa para redes.",
       "images": [
         {
-          "src": "images/meridian-insights.png",
-          "alt": "Logotipo de Meridian Insights con una M en forma de cordillera",
+          "src": "images/andes-applied-research.png",
+          "alt": "Logotipo de Andes Applied Research junto a dos cumbres andinas",
           "caption": "Identidad visual de la consultora de evaluación, analítica y desarrollo digital.",
           "kind": "site-asset"
         }
@@ -106,13 +106,13 @@
   ],
   "links": [
     {
-      "label": "Explorar Meridian Insights",
-      "url": "https://jayjayanton.github.io/Meridian-Insights/",
+      "label": "Explorar Andes Applied Research",
+      "url": "https://jayjayanton.github.io/Andes-Applied-Research/",
       "kind": "live"
     },
     {
       "label": "Explorar el repositorio del sitio web",
-      "url": "https://github.com/jayjayanton/Meridian-Insights",
+      "url": "https://github.com/jayjayanton/Andes-Applied-Research",
       "kind": "code"
     }
   ],
