@@ -89,6 +89,11 @@
           ]
         ]
       }
+    },
+    {
+      "title": "Versiones de la tesis",
+      "body": "Historial de versiones: tesis original presentada el 4 de septiembre de 2018; revisión editorial retrospectiva integral preparada en diciembre de 2026 para mejorar la transparencia metodológica y la interpretación. Conserva las estimaciones históricas, explica el emparejamiento por puntaje de propensión, corrige inconsistencias entre el texto y las tablas y documenta las limitaciones. No se volvieron a ejecutar los datos ni los modelos de Stata; no constituye una nueva entrega, reevaluación universitaria ni publicación arbitrada. Los documentos completos aún no están alojados para descarga.",
+      "images": []
     }
   ],
   "links": [],
