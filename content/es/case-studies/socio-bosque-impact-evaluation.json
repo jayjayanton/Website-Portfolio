@@ -6,7 +6,7 @@
   ],
   "status_key": "delivered",
   "title": "Socio Bosque — evaluación de impacto de maestría",
-  "summary": "Tesis de 2018 de la University of York que evaluó si el programa ecuatoriano de pagos por servicios ecosistémicos (PSE) redujo la deforestación entre 2008 y 2014. Apliqué emparejamiento cuasiexperimental y análisis econométrico en Stata 15.1, con 15927 observaciones iniciales de predios y una muestra emparejada de 3008.",
+  "summary": "Tesis de 2018 de la University of York que evaluó si el programa ecuatoriano de pagos por servicios ecosistémicos (PSE) redujo la deforestación entre 2008 y 2014. Apliqué emparejamiento por puntaje de propensión (PSM) y análisis econométrico en Stata 15.1, con 15927 observaciones iniciales de predios y una muestra emparejada de 3008.",
   "status": "Investigación académica concluida",
   "role": "Investigador de tesis de maestría · Economía ambiental y evaluación cuantitativa de impacto",
   "context": "University of York · MSc en Economía Ambiental y Gestión Ambiental · Ecuador",
@@ -22,7 +22,7 @@
     "Economía ambiental aplicada",
     "Pagos por servicios ecosistémicos (PSE)",
     "Evaluación cuasiexperimental de impacto",
-    "Emparejamiento de covariables",
+    "Emparejamiento por puntaje de propensión (PSM)",
     "ATE / ATT",
     "Regresión MCO",
     "Pruebas de hipótesis",
@@ -36,8 +36,8 @@
       "body": "Distinguir los predios que participaron en Socio Bosque de los no participantes y evaluar cambios de deforestación entre 2008 y 2014. Considerar la deforestación inicial, el relieve y las variables de priorización de biodiversidad y socioeconómicas."
     },
     {
-      "title": "Emparejar observaciones comparables",
-      "body": "Utilizar el emparejamiento como preprocesamiento para reducir el sesgo de selección observado en la participación no aleatoria, pasando de 15927 observaciones iniciales a una muestra analítica emparejada de 3008. Comparar las distribuciones de covariables antes y después del emparejamiento."
+      "title": "Emparejamiento por puntaje de propensión",
+      "body": "Utilizar el emparejamiento por puntaje de propensión (PSM) como preprocesamiento para reducir el sesgo de selección observado en la participación no aleatoria, pasando de 15927 observaciones iniciales a una muestra analítica emparejada de 3008. Comparar las distribuciones de covariables antes y después del emparejamiento."
     },
     {
       "title": "Contrastar diferencias y estimar efectos",
@@ -56,7 +56,7 @@
   "learning": "Evaluar instrumentos de financiamiento para la conservación exige razonamiento contrafactual creíble e interpretación prudente. El emparejamiento y el análisis econométrico fortalecen la comparación, pero no eliminan factores de confusión no medidos. El trabajo respalda la economía ambiental aplicada y la evaluación de impacto de programas, no una auditoría financiera ni un análisis costo-beneficio completo.",
   "limitations": [
     "La participación no aleatoria puede generar sesgo de selección residual y confusión por factores no observados.",
-    "La tesis documenta el emparejamiento, pero no se verificaron el algoritmo específico ni sus parámetros a partir del código original de Stata; no se afirma que se usaran puntajes de propensión ni vecinos más cercanos.",
+    "El autor confirma el uso de emparejamiento por puntaje de propensión (PSM). No se ha recuperado el código original de Stata ni se han verificado el modelo de propensión, la regla de emparejamiento, el caliper, el reemplazo ni las ponderaciones.",
     "Datos faltantes o inconsistentes de carbono y carreteras, así como la colinealidad, limitaron la especificación final de regresión.",
     "Resultados reproducidos de la tesis de 2018; no se han vuelto a ejecutar los datos y el código originales."
   ],
